@@ -1269,6 +1269,8 @@ function migratePhyCat(x){
   return x;
 }
 let _rhySwapBusy=false;
+// 금↔일 장르 교환: 금·일 저장 데이터가 하나도 없으면(새 기본값 사용 중) 교환할 것이 없으므로 미리 완료 처리
+try{ if(!localStorage.getItem('drum_mig_swap_rhy_fri_sun_v1') && !localStorage.getItem(getDayCLKey(4)) && !localStorage.getItem(getDayCLKey(6))) localStorage.setItem('drum_mig_swap_rhy_fri_sun_v1','1'); }catch(e){}
 function loadDayCL(d){
   try{
     const r=localStorage.getItem(getDayCLKey(d));
@@ -1999,6 +2001,123 @@ function loadDayCL(d){
           }
         }catch(e){}
       }
+      // '카피 응용'(테크닉) · '리듬 카피 응용'(장르) 항목 삭제 — 저장된 데이터에 요일마다 1회
+      {
+        const ck='drum_mig_remove_copy_apply_v1_'+d;
+        try{
+          if(!localStorage.getItem(ck)){
+            localStorage.setItem(ck,'1');
+            const n=o.cl.length;
+            o.cl=o.cl.filter(x=>!(x&&((x.cat==='tec'&&x.txt==='카피 응용')||(x.cat==='rhy'&&x.txt==='리듬 카피 응용'))));
+            if(o.cl.length!==n) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
+          }
+        }catch(e){}
+      }
+      // 장르 '그루브 임팩트 카피' 삭제 — 저장된 데이터에 요일마다 1회
+      {
+        const gk='drum_mig_remove_groove_impact_v1_'+d;
+        try{
+          if(!localStorage.getItem(gk)){
+            localStorage.setItem(gk,'1');
+            const n=o.cl.length;
+            o.cl=o.cl.filter(x=>!(x&&x.cat==='rhy'&&x.txt==='그루브 임팩트 카피'));
+            if(o.cl.length!==n) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
+          }
+        }catch(e){}
+      }
+      // 월요일 장르: '메트로놈 변형 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)' 삭제 — 저장된 월요일 데이터에 1회
+      if(d===0){
+        const mk='drum_mig_remove_metro_var_mon_v1';
+        try{
+          if(!localStorage.getItem(mk)){
+            localStorage.setItem(mk,'1');
+            const n=o.cl.length;
+            o.cl=o.cl.filter(x=>!(x&&x.cat==='rhy'&&x.txt==='메트로놈 변형 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)'));
+            if(o.cl.length!==n) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
+          }
+        }catch(e){}
+      }
+      // 화·목 장르: '메트로놈 변형 연습…' → '타임 키핑 연습…' 이름 변경 — 요일마다 1회 (체크·분·BPM·최고 기록 유지)
+      if(d===1||d===3){
+        const tkk='drum_mig_rename_timekeeping_v1_'+d;
+        try{
+          if(!localStorage.getItem(tkk)){
+            localStorage.setItem(tkk,'1');
+            const OLDN='메트로놈 변형 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)', NEWN='타임 키핑 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)';
+            let ch=false;
+            o.cl.forEach(x=>{ if(x&&x.cat==='rhy'&&x.txt===OLDN){ x.txt=NEWN; ch=true; } });
+            if(ch){
+              localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
+              try{ const bmT=loadBestTempoMap(); if(bmT[OLDN]&&!bmT[NEWN]){ bmT[NEWN]=bmT[OLDN]; saveBestTempoMap(bmT); } }catch(e2){}
+            }
+          }
+        }catch(e){}
+      }
+      // 월요일 장르: '타임 키핑 연습(…)' 추가 (MR 연습 바로 아래) — 저장된 월요일 데이터에 1회
+      if(d===0){
+        const tmk='drum_mig_add_timekeeping_mon_v1';
+        try{
+          if(!localStorage.getItem(tmk)){
+            localStorage.setItem(tmk,'1');
+            const NEWN='타임 키핑 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)';
+            if(!o.cl.some(x=>x&&x.cat==='rhy'&&x.txt===NEWN)){
+              let pos=-1;
+              o.cl.forEach((x,i)=>{ if(x&&x.cat==='rhy'&&typeof x.txt==='string'&&x.txt.indexOf('MR 연습')===0) pos=i; });
+              if(pos<0) o.cl.forEach((x,i)=>{ if(x&&x.cat==='rhy') pos=i; });
+              o.cl.splice(pos<0?o.cl.length:pos+1,0,{cat:'rhy',chk:false,txt:NEWN,mins:'',tempo:'',set:'',pri:false,sub:[],grp:'매일',red:false});
+              localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
+            }
+          }
+        }catch(e){}
+      }
+      // 테크닉 제한하기: '· 1 & 에 들어가기'를 월·수·금(섹션 or 필 고정)에서 빼서 화·목·일(이동 위치 제한하기) 옆으로 이동 — 요일마다 1회, 최고 BPM 기록 이어받기
+      {
+        const lk='drum_mig_limit_move_in_v1_'+d;
+        try{
+          if(!localStorage.getItem(lk)){
+            localStorage.setItem(lk,'1');
+            const isA=(d===0||d===2||d===4);
+            const OLDL=isA?'제한하기 - 1 e & a 섹션 or 필 고정 · 1 & 에 들어가기':'제한하기 - 이동 위치 제한하기 (하이햇 금지, 탐 금지)';
+            const NEWL=isA?'제한하기 - 1 e & a 섹션 or 필 고정':'제한하기 - 이동 위치 제한하기 (하이햇 금지, 탐 금지) · 1 & 에 들어가기';
+            let ch=false;
+            o.cl.forEach(x=>{ if(x&&x.cat==='tec'&&x.txt===OLDL){ x.txt=NEWL; ch=true; } });
+            if(ch){
+              localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
+              try{ const bmL=loadBestTempoMap(); if(bmL[OLDL]&&!bmL[NEWL]){ bmL[NEWL]=bmL[OLDL]; saveBestTempoMap(bmL); } }catch(e2){}
+            }
+          }
+        }catch(e){}
+      }
+      // 테크닉 '모든 템포 필인' 삭제 — 저장된 데이터에 요일마다 1회
+      {
+        const fk2='drum_mig_remove_all_tempo_fill_v1_'+d;
+        try{
+          if(!localStorage.getItem(fk2)){
+            localStorage.setItem(fk2,'1');
+            const n=o.cl.length;
+            o.cl=o.cl.filter(x=>!(x&&x.cat==='tec'&&x.txt==='모든 템포 필인'));
+            if(o.cl.length!==n) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
+          }
+        }catch(e){}
+      }
+      // 수요일 장르: '솔로 빌드업 연습' 삭제 + '50~70으로 리듬+' 부분 삭제 → '톤 연구 (…)' — 저장된 수요일 데이터에 1회, 최고 BPM 기록도 이어받기
+      if(d===2){
+        const wk='drum_mig_wed_solo_5070_v1';
+        try{
+          if(!localStorage.getItem(wk)){
+            localStorage.setItem(wk,'1');
+            const SOLON='솔로 빌드업 연습 (빌드업, 선그리고 다이나믹 표현, 리듬부터 솔로)', OLDW='50~70으로 리듬+톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)', NEWW='톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)';
+            const n=o.cl.length;
+            o.cl=o.cl.filter(x=>!(x&&x.cat==='rhy'&&x.txt===SOLON));
+            let ch=(o.cl.length!==n);
+            o.cl.forEach(x=>{ if(x&&x.cat==='rhy'&&x.txt===OLDW){ x.txt=NEWW; ch=true; } });
+            if(ch){
+              localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
+              try{ const bmW=loadBestTempoMap(); if(bmW[OLDW]&&!bmW[NEWW]){ bmW[NEWW]=bmW[OLDW]; saveBestTempoMap(bmW); } }catch(e2){}
+            }
+          }
+        }catch(e){}
+      }
       // 테크닉: '지금까지 연습한거로 놀기'는 항상 테크닉 맨 아래로
       {
         const ti=o.cl.findIndex(x=>x&&x.cat==='tec'&&x.txt==='지금까지 연습한거로 놀기 (남은 시간)');
@@ -2026,6 +2145,26 @@ function loadDayCL(d){
         put(A,newA); put(B,newB);
         if(A) localStorage.setItem(getDayCLKey(0),JSON.stringify(A));
         if(B) localStorage.setItem(getDayCLKey(3),JSON.stringify(B));
+      }catch(e){}finally{ _rhySwapBusy=false; }
+    }
+    // 장르(리듬) 항목: 금요일 ↔ 일요일 통째로 교환 — 저장된 데이터에 1회 (한쪽만 저장돼 있으면 그쪽은 새 기본값으로 채움)
+    if((d===4||d===6) && o && Array.isArray(o.cl) && !_rhySwapBusy && !localStorage.getItem('drum_mig_swap_rhy_fri_sun_v1')){
+      _rhySwapBusy=true;
+      try{
+        localStorage.setItem('drum_mig_swap_rhy_fri_sun_v1','1');
+        const other=(d===4)?6:4;
+        const oo=loadDayCL(other);
+        const A=(d===4)?o:oo, B=(d===4)?oo:o; // A=금, B=일
+        const isRhy=x=>x&&x.cat==='rhy';
+        const defRows=list=>list.filter(c=>c.cat==='rhy').map(c=>({cat:'rhy',chk:false,txt:c.txt,mins:'',tempo:'',set:'',pri:false,grp:c.grp||'',red:!!c.red}));
+        const rhyA=(A&&Array.isArray(A.cl))?A.cl.filter(isRhy):null;
+        const rhyB=(B&&Array.isArray(B.cl))?B.cl.filter(isRhy):null;
+        const newA=rhyB||defRows(FRI_DEFAULT);
+        const newB=rhyA||defRows(SUN_DEFAULT);
+        const put=(obj,rows)=>{ if(!obj||!Array.isArray(obj.cl)) return; const first=obj.cl.findIndex(isRhy); const rest=obj.cl.filter(x=>!isRhy(x)); const at=first>=0?Math.min(first,rest.length):rest.length; rest.splice(at,0,...rows); obj.cl=rest; };
+        put(A,newA); put(B,newB);
+        if(A) localStorage.setItem(getDayCLKey(4),JSON.stringify(A));
+        if(B) localStorage.setItem(getDayCLKey(6),JSON.stringify(B));
       }catch(e){}finally{ _rhySwapBusy=false; }
     }
     // 월요일 장르: '50~70으로 리듬+' 부분 삭제 → '톤 연구 (…)' — 월요일은 항상 이 이름 (요일 교환 이후에도 유지, 최고 BPM 기록 이어받기)
@@ -2113,22 +2252,19 @@ const MON_DEFAULT=[
   {cat:"phy",txt:"FRRL",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"phy",txt:"손발손발",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"rhy",txt:"리듬 카피 사용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"리듬 카피 응용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"하이햇 꾸미기",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"MR 연습 - Jazz · Fusion Jazz",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"rhy",txt:"메트로놈 변형 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
+  {cat:"rhy",txt:"타임 키핑 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"솔로 빌드업 연습 (빌드업, 선그리고 다이나믹 표현, 리듬부터 솔로)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"노래 연구후 연주하기 (멜로디 표현, 송폼 분석 다이나믹 분석 및 섹션 포인트 적기)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"드럼으로 멜로디 연주 · 꾸미기",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"rhy",txt:"톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',red:true},
   {cat:"tec",txt:"카피 연습",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"tec",txt:"카피 응용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"tec",txt:"제한하기 - 1 e & a 섹션 or 필 고정 · 1 & 에 들어가기",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"tec",txt:"제한하기 - 1 e & a 섹션 or 필 고정",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"4연음 스틱킹",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"4연음 콤비네이션",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"4연음 5그루핑",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"리듬 모티브 반복",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"tec",txt:"모든 템포 필인",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"exam",txt:"입시곡",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"exam",txt:"아메리칸 솔로 초견",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"exam",txt:"모던 리딩 텍스트 초견",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
@@ -2152,17 +2288,14 @@ const TUE_DEFAULT=[
   {cat:"phy",txt:"발발손손",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"phy",txt:"손발손발",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"rhy",txt:"리듬 카피 사용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"리듬 카피 응용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"그루브 임팩트 카피",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"브로큰 비트",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"MR 연습 - Hip Hop · Jazz Hip Hop · R&B · Neo Soul",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"rhy",txt:"메트로놈 변형 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
+  {cat:"rhy",txt:"타임 키핑 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"노래 연구후 연주하기 (멜로디 표현, 송폼 분석 다이나믹 분석 및 섹션 포인트 적기)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"드럼으로 멜로디 연주 · 꾸미기",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"rhy",txt:"50~70으로 리듬+톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',red:true},
   {cat:"tec",txt:"카피 연습",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"tec",txt:"카피 응용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"tec",txt:"제한하기 - 이동 위치 제한하기 (하이햇 금지, 탐 금지)",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"tec",txt:"제한하기 - 이동 위치 제한하기 (하이햇 금지, 탐 금지) · 1 & 에 들어가기",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"콜 앤 리스폰",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"6연음 스틱킹",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"6연음 콤비네이션",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
@@ -2189,16 +2322,13 @@ const WED_DEFAULT=[
   {cat:"phy",txt:"FRRL",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"phy",txt:"손발손발",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"rhy",txt:"리듬 카피 사용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"리듬 카피 응용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"MR 연습 - Funk · Gospel",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"rhy",txt:"6연음 리듬(쉼표 넣기)",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"rhy",txt:"메트로놈 변형 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"솔로 빌드업 연습 (빌드업, 선그리고 다이나믹 표현, 리듬부터 솔로)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"노래 연구후 연주하기 (멜로디 표현, 송폼 분석 다이나믹 분석 및 섹션 포인트 적기)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"50~70으로 리듬+톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',red:true},
+  {cat:"rhy",txt:"톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',red:true},
   {cat:"tec",txt:"카피 연습",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"tec",txt:"카피 응용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"tec",txt:"제한하기 - 1 e & a 섹션 or 필 고정 · 1 & 에 들어가기",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"tec",txt:"제한하기 - 1 e & a 섹션 or 필 고정",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"4연음 스틱킹",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"4연음 콤비네이션",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"6연음 쉼표",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
@@ -2226,20 +2356,17 @@ const THU_DEFAULT=[
   {cat:"phy",txt:"발발손손",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"phy",txt:"손발손발",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"rhy",txt:"리듬 카피 사용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"리듬 카피 응용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"하이햇 꾸미기",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"MR 연습 - Ballad · POP",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"rhy",txt:"메트로놈 변형 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
+  {cat:"rhy",txt:"타임 키핑 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"노래 연구후 연주하기 (멜로디 표현, 송폼 분석 다이나믹 분석 및 섹션 포인트 적기)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',red:true},
   {cat:"tec",txt:"카피 연습",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"tec",txt:"카피 응용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"tec",txt:"콜 앤 리스폰",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"tec",txt:"제한하기 - 이동 위치 제한하기 (하이햇 금지, 탐 금지)",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"tec",txt:"제한하기 - 이동 위치 제한하기 (하이햇 금지, 탐 금지) · 1 & 에 들어가기",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"6연음 스틱킹",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"6연음 콤비네이션",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"루디먼트 응용",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"tec",txt:"모든 템포 필인",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"exam",txt:"입시곡",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"exam",txt:"스윙 컴핑 초견 (스네어, 킥, 보사노바 삼바)",chk:false,mins:'',tempo:'',set:''},
   {cat:"exam",txt:"섹션 초견 (8비트,스윙)",chk:false,mins:'',tempo:'',set:''},
@@ -2262,22 +2389,18 @@ const FRI_DEFAULT=[
   {cat:"phy",txt:"FRRL",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"phy",txt:"손발손발",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"rhy",txt:"리듬 카피 사용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"리듬 카피 응용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"브로큰 비트",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"MR 연습 - Bossa Nova · Samba · Latin",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"rhy",txt:"MR 연습 - Shuffle · Blues · Jungle",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"rhy",txt:"6연음 리듬(쉼표 넣기)",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"rhy",txt:"메트로놈 변형 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"솔로 빌드업 연습 (빌드업, 선그리고 다이나믹 표현, 리듬부터 솔로)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"노래 연구후 연주하기 (멜로디 표현, 송폼 분석 다이나믹 분석 및 섹션 포인트 적기)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"드럼으로 멜로디 연주 · 꾸미기",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"rhy",txt:"톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',red:true},
+  {cat:"rhy",txt:"50~70으로 리듬+톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',red:true},
   {cat:"tec",txt:"카피 연습",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"tec",txt:"카피 응용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"tec",txt:"제한하기 - 1 e & a 섹션 or 필 고정 · 1 & 에 들어가기",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"tec",txt:"제한하기 - 1 e & a 섹션 or 필 고정",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"리듬 모티브 반복",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"4연음 스틱킹",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"4연음 콤비네이션",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"6연음 4그루핑",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"tec",txt:"모든 템포 필인",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"exam",txt:"입시곡",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"exam",txt:"아메리칸 솔로 초견",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"exam",txt:"모던 리딩 텍스트 초견",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
@@ -2301,17 +2424,16 @@ const SUN_DEFAULT=[
   {cat:"phy",txt:"발발손손",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"phy",txt:"손발손발",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"rhy",txt:"리듬 카피 사용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"리듬 카피 응용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"MR 연습 - Shuffle · Blues · Jungle",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"rhy",txt:"6연음 리듬(쉼표 넣기)",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"rhy",txt:"브로큰 비트",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
+  {cat:"rhy",txt:"MR 연습 - Bossa Nova · Samba · Latin",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"rhy",txt:"메트로놈 변형 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"솔로 빌드업 연습 (빌드업, 선그리고 다이나믹 표현, 리듬부터 솔로)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"노래 연구후 연주하기 (멜로디 표현, 송폼 분석 다이나믹 분석 및 섹션 포인트 적기)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"50~70으로 리듬+톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',red:true},
+  {cat:"rhy",txt:"드럼으로 멜로디 연주 · 꾸미기",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"rhy",txt:"톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',red:true},
   {cat:"tec",txt:"카피 연습",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"tec",txt:"카피 응용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"tec",txt:"콜 앤 리스폰",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"tec",txt:"제한하기 - 이동 위치 제한하기 (하이햇 금지, 탐 금지)",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"tec",txt:"제한하기 - 이동 위치 제한하기 (하이햇 금지, 탐 금지) · 1 & 에 들어가기",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"6연음 스틱킹",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"6연음 콤비네이션",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"6연음 5그루핑",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
