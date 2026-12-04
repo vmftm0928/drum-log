@@ -810,10 +810,6 @@ function updateBestTempoFromRow(input){
 // '카피 응용' 항목(장르: 리듬 카피 응용 / 테크닉: 카피 응용)의 기본 하위 항목
 // 장르(리듬 카피 응용)용 = 그루브 응용 / 테크닉(카피 응용)용 = 필인 응용
 const COPY_APPLY_GROOVE=['킥 바꾸기 (킥 위치 변경·추가)','하이햇 바꾸기 (8분 ↔ 16분, 햇 ↔ 라이드, 오픈 위치)','스네어 바꾸기 (고스트 넣기·빼기, 악센트 위치)','음 빼기 (킥·햇 일부를 쉼으로, 여백 만들기)','템포 바꾸기 (느리게 / 빠르게)','다른 악기로 옮기기 (하이햇 → 라이드벨·림·탐)','조각 섞기 (A의 킥 + B의 하이햇)','다른 노래에 적용'];
-// (이전 그루브 목록 V3: 저장된 데이터 변환 시 구분용)
-const COPY_APPLY_GROOVE_V3=['킥 바꾸기 (손은 그대로, 킥 위치 변경·추가)','하이햇 바꾸기 (8분 ↔ 16분, 햇 ↔ 라이드, 오픈 위치)','스네어 바꾸기 (고스트 넣기·빼기, 악센트 위치)','음 빼기 (킥·햇 일부를 쉼으로, 여백 만들기)','킥 위치 밀기','템포 바꾸기 (느리게 / 빠르게)','다른 악기로 옮기기 (하이햇 → 라이드벨·림·탐)','조각 섞기 (A의 킥 + B의 하이햇)','다른 리듬에 적용','다른 노래에 적용','원본 4마디 ↔ 변형 4마디 번갈아 치기'];
-// (이전 그루브 목록: 저장된 데이터 변환 시 구분용)
-const COPY_APPLY_GROOVE_V2=['킥 바꾸기 (손은 그대로, 킥 위치 변경·추가)','하이햇 바꾸기 (8분 ↔ 16분, 햇 ↔ 라이드, 오픈 위치)','스네어 바꾸기 (고스트 넣기·빼기, 악센트 위치)','음 빼기 (킥·햇 일부를 쉼으로, 여백 만들기)','시작 위치 밀기 (패턴을 8분·16분 하나 뒤로)','템포 바꾸기 (느리게 / 빠르게)','느낌 바꾸기 (스트레이트 ↔ 셔플·스윙)','다른 악기로 옮기기 (하이햇 → 라이드벨·림·탐)','조각 섞기 (A의 킥 + B의 하이햇)','다른 리듬에 적용 (예: 펑크 킥을 보사노바 위에)','다른 노래에 적용','원본 4마디 ↔ 변형 4마디 번갈아 치기'];
 const COPY_APPLY_FILL=['악기 이동 (스네어 → 탐)','시작 위치 밀기 (16분음표 하나씩 뒤로)','음 빼기 (일부를 쉼으로)','킥 바꾸기 (손 패턴은 그대로, 킥 위치 변경·추가)','강약 바꾸기 (악센트·고스트 위치 변경)','쪼개는 단위 바꾸기 (16분 ↔ 셋잇단)','방향 뒤집기 (끝에서 시작으로)','다른 노래에 적용','다른 리듬에 적용'];
 const FIX_DECOR_SUBS=['스네어 고정','킥 고정','하이햇 고정','스네어 킥 고정'];
 function fixDecorSubs(){return FIX_DECOR_SUBS.map(t=>({txt:t,chk:false,sub:[]}));}
@@ -1283,656 +1279,6 @@ function loadDayCL(d){
       migrateExamCL(d,o);
       // 장르: 빨간 'MR 연습' 항목 삭제, 월·금의 '특정 멜로디 주제 삼아 꾸미기'(빨간 기본 항목) 삭제
       o.cl=o.cl.filter(x=>!(x&&x.cat==='rhy'&&x.red&&((typeof x.txt==='string'&&x.txt.indexOf('MR 연습')===0)||((d===0||d===4)&&x.txt==='특정 멜로디 주제 삼아 꾸미기')||(d===6&&typeof x.txt==='string'&&x.txt.indexOf('드럼으로 멜로디 연주')===0))));
-      // 교재: 목·금은 '재즈 교재'만 남김 (예전 기본 교재 항목만 제거, 직접 추가한 항목은 유지)
-      if(d===3||d===4){
-        const oldBooks=['인디펜던스 교재','퓨처사운드 교재','뉴 브리드 교재'];
-        const before=o.cl.length;
-        o.cl=o.cl.filter(x=>!(x&&x.cat==='book'&&oldBooks.includes(x.txt)));
-        if(o.cl.length!==before && !o.cl.some(x=>x&&x.cat==='book'&&x.txt==='재즈 교재')){
-          let last=-1; o.cl.forEach((x,i)=>{ if(x&&x.cat==='book') last=i; });
-          const idx=last>=0?last+1:o.cl.length;
-          o.cl.splice(idx,0,{cat:'book',chk:false,txt:'재즈 교재',mins:'',tempo:'',set:'',pri:false,sub:[],grp:'깊게',red:false});
-        }
-      }
-      // 장르 MR 연습 문구: 목 = Jazz · Fusion Jazz / 금 = Bossa Nova · Samba · Latin (저장된 데이터의 예전 문구를 새 문구로 교체)
-      o.cl.forEach(x=>{
-        if(!x||x.cat!=='rhy') return;
-        if(d===3&&x.txt==='MR 연습 - Jazz · Fusion Jazz · Latin') x.txt='MR 연습 - Jazz · Fusion Jazz';
-        if(d===4&&x.txt==='MR 연습 - Jazz · Fusion Jazz · Latin · Jungle') x.txt='MR 연습 - Bossa Nova · Samba · Latin';
-      });
-      migrateRhyMrOrder(o);
-      // 장르: '다이나믹 세분화 하기' → '톤연구(다이나믹 세분화)' (저장된 데이터 + 최고 BPM 기록도 이어받기)
-      o.cl.forEach(x=>{ if(x&&x.cat==='rhy'&&x.txt==='다이나믹 세분화 하기') x.txt='톤연구(다이나믹 세분화)'; });
-      try{
-        const bm2=loadBestTempoMap();
-        if(bm2['다이나믹 세분화 하기']&&!bm2['톤연구(다이나믹 세분화)']){ bm2['톤연구(다이나믹 세분화)']=bm2['다이나믹 세분화 하기']; saveBestTempoMap(bm2); }
-      }catch(e){}
-      // 장르: 메트로놈 항목 이름 변경 (저장된 데이터 + 최고 BPM 기록도 새 이름으로 이어받기)
-      o.cl.forEach(x=>{ if(x&&x.cat==='rhy'&&x.txt==='메트로놈 - 메트로놈 1마디 키고 1마디 끄기 +(필)') x.txt='메트로놈 - 메트로놈 변형 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)'; });
-      try{
-        const bm=loadBestTempoMap(), ok='메트로놈 - 메트로놈 1마디 키고 1마디 끄기 +(필)', nk='메트로놈 - 메트로놈 변형 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)';
-        if(bm[ok]&&!bm[nk]){ bm[nk]=bm[ok]; saveBestTempoMap(bm); }
-      }catch(e){}
-      // 장르: '필인 후 리듬 복귀(원 · 투 · 쓰리 · 포)' (화·수·일) — 예전 이름은 새 이름으로 바꾸고, 월요일 항목은 1회 제거
-      o.cl.forEach(x=>{ if(x&&x.cat==='rhy'&&x.txt==='필인 후 리듬 복귀') x.txt='필인 후 리듬 복귀(원 · 투 · 쓰리 · 포)'; });
-      if(d===0){
-        try{
-          if(!localStorage.getItem('drum_mig_fillreturn_rm_mon_v1')){
-            localStorage.setItem('drum_mig_fillreturn_rm_mon_v1','1');
-            const before=o.cl.length;
-            o.cl=o.cl.filter(x=>!(x&&x.cat==='rhy'&&x.txt==='필인 후 리듬 복귀(원 · 투 · 쓰리 · 포)'));
-            if(o.cl.length!==before) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-          }
-        }catch(e){}
-      }
-      if([1,2,6].includes(d)){
-        const fk='drum_mig_fillreturn_v2_'+d;
-        try{
-          if(!localStorage.getItem(fk)){
-            localStorage.setItem(fk,'1');
-            if(!o.cl.some(x=>x&&x.cat==='rhy'&&x.txt==='필인 후 리듬 복귀(원 · 투 · 쓰리 · 포)')){
-              let pos=-1;
-              o.cl.forEach((x,i)=>{ if(x&&x.cat==='rhy'&&typeof x.txt==='string'&&x.txt.indexOf('MR 연습')===0) pos=i; });
-              if(pos<0) o.cl.forEach((x,i)=>{ if(x&&x.cat==='rhy'&&x.txt==='리듬 카피 응용') pos=i; });
-              if(pos<0) o.cl.forEach((x,i)=>{ if(x&&x.cat==='rhy') pos=i; });
-              o.cl.splice(pos<0?o.cl.length:pos+1,0,{cat:'rhy',chk:false,txt:'필인 후 리듬 복귀(원 · 투 · 쓰리 · 포)',mins:'',tempo:'',set:'',pri:false,sub:[],grp:'',red:false});
-              localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-            }
-          }
-        }catch(e){}
-      }
-      // 테크닉: '모든 템포 필인' (월·목·금) — 저장된 데이터에는 요일마다 1회만 추가
-      if([0,3,4].includes(d)){
-        const ak='drum_mig_alltempofill_v1_'+d;
-        try{
-          if(!localStorage.getItem(ak)){
-            localStorage.setItem(ak,'1');
-            if(!o.cl.some(x=>x&&x.cat==='tec'&&x.txt==='모든 템포 필인')){
-              let pos=-1;
-              o.cl.forEach((x,i)=>{ if(x&&x.cat==='tec'&&x.grp==='깊게') pos=i; });
-              if(pos<0) o.cl.forEach((x,i)=>{ if(x&&x.cat==='tec') pos=i; });
-              o.cl.splice(pos<0?o.cl.length:pos+1,0,{cat:'tec',chk:false,txt:'모든 템포 필인',mins:'',tempo:'',set:'',pri:false,sub:[],grp:'깊게',red:false});
-              localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-            }
-          }
-        }catch(e){}
-      }
-      // '카피 응용' 항목(장르·테크닉)에 기본 하위 항목 추가 — 저장된 데이터에는 요일마다 1회만 (체크 기록은 유지)
-      {
-        const ck='drum_mig_copyapplysub_v1_'+d;
-        try{
-          if(!localStorage.getItem(ck)){
-            localStorage.setItem(ck,'1');
-            let changed=false;
-            o.cl.forEach(x=>{ if(x&&isCopyApplyRow(x.cat,x.txt)&&(!Array.isArray(x.sub)||x.sub.length===0)){ x.sub=copyApplySubs(x.cat); changed=true; } });
-            if(changed) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-          }
-        }catch(e){}
-      }
-      // 장르 '리듬 카피 응용': 예전 기본 하위 항목(필인용)을 그루브용 목록으로 교체 — 요일마다 1회, 직접 추가·수정한 하위 항목은 유지
-      {
-        const gk='drum_mig_copyapplysub_groove_v2_'+d;
-        try{
-          if(!localStorage.getItem(gk)){
-            localStorage.setItem(gk,'1');
-            let changed=false;
-            o.cl.forEach(x=>{
-              if(!(x&&x.cat==='rhy'&&x.txt==='리듬 카피 응용')) return;
-              const cur=Array.isArray(x.sub)?x.sub:[];
-              const custom=cur.filter(y=>y&&COPY_APPLY_FILL.indexOf(y.txt)<0&&COPY_APPLY_GROOVE.indexOf(y.txt)<0);
-              const hadOld=cur.some(y=>y&&COPY_APPLY_FILL.indexOf(y.txt)>=0);
-              if(!hadOld && cur.length>0) return;
-              const keepChk={}; cur.forEach(y=>{ if(y&&y.chk) keepChk[y.txt]=true; });
-              x.sub=COPY_APPLY_GROOVE.map(t=>({txt:t,chk:!!keepChk[t],sub:[]})).concat(custom);
-              changed=true;
-            });
-            if(changed) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-          }
-        }catch(e){}
-      }
-      // 장르 '리듬 카피 응용': 그루브 목록 문구 정리(시작 위치 밀기→킥 위치 밀기, 느낌 바꾸기 삭제, 다른 리듬에 적용 간소화) — 요일마다 1회, 직접 추가한 항목은 유지
-      {
-        const g3='drum_mig_copyapplysub_groove_v3_'+d;
-        try{
-          if(!localStorage.getItem(g3)){
-            localStorage.setItem(g3,'1');
-            let changed=false;
-            const oldOnly=COPY_APPLY_GROOVE_V2.filter(t=>COPY_APPLY_GROOVE.indexOf(t)<0);
-            const remap={'시작 위치 밀기 (패턴을 8분·16분 하나 뒤로)':'킥 위치 밀기','다른 리듬에 적용 (예: 펑크 킥을 보사노바 위에)':'다른 리듬에 적용'};
-            o.cl.forEach(x=>{
-              if(!(x&&x.cat==='rhy'&&x.txt==='리듬 카피 응용')) return;
-              const cur=Array.isArray(x.sub)?x.sub:[];
-              if(!cur.some(y=>y&&oldOnly.indexOf(y.txt)>=0)) return;
-              const keepChk={}; cur.forEach(y=>{ if(y&&y.chk) keepChk[remap[y.txt]||y.txt]=true; });
-              const custom=cur.filter(y=>y&&COPY_APPLY_GROOVE_V2.indexOf(y.txt)<0&&COPY_APPLY_GROOVE.indexOf(y.txt)<0&&COPY_APPLY_FILL.indexOf(y.txt)<0);
-              x.sub=COPY_APPLY_GROOVE.map(t=>({txt:t,chk:!!keepChk[t],sub:[]})).concat(custom);
-              changed=true;
-            });
-            if(changed) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-          }
-        }catch(e){}
-      }
-      // 월·수·금 피지컬 순서: 모울러 → RLK 다운업 → FLR · FRRL(예전 '플램') → 손발손발 — 요일마다 1회, 체크·시간 기록 유지
-      if(d===0||d===2||d===4){
-        const pk='drum_mig_phyorder_v1_'+d;
-        try{
-          if(!localStorage.getItem(pk)){
-            localStorage.setItem(pk,'1');
-            const T=['피지컬 - 모울러 테크닉','피지컬 - RLK 다운업','피지컬 - FLR · FRRL','피지컬 - 손발손발'];
-            const alias={'피지컬 - 플램':T[2]};
-            const slots=[], rows=[];
-            o.cl.forEach((x,i)=>{ if(x&&x.cat==='phy'){ const t=alias[x.txt]||x.txt; const k=T.indexOf(t); if(k>=0){ slots.push(i); rows[k]=x; x.txt=t; } } });
-            const ordered=rows.filter(Boolean);
-            if(slots.length>0 && slots.length===ordered.length){
-              slots.forEach((si,j)=>{ o.cl[si]=ordered[j]; });
-              localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-            }
-          }
-        }catch(e){}
-      }
-      // 월요일 장르: '50~70정도로 리듬 치기' 삭제 — 저장된 월요일 데이터에서도 1회 제거
-      if(d===0){
-        const mk='drum_mig_mon_no5070_v1';
-        try{
-          if(!localStorage.getItem(mk)){
-            localStorage.setItem(mk,'1');
-            const before=o.cl.length;
-            o.cl=o.cl.filter(x=>!(x&&x.cat==='rhy'&&x.txt==='50~70정도로 리듬 치기 (3분마다 그루브 변경)'));
-            if(o.cl.length!==before) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-          }
-        }catch(e){}
-      }
-      // 장르: '파트 고정 꾸미기'(하위: 스네어 고정·킥 고정·하이햇 고정·스네어 킥 고정) 추가 — 요일마다 1회, 리듬 카피 응용 바로 아래
-      {
-        const fk='drum_mig_fixdecor_v1_'+d;
-        try{
-          if(!localStorage.getItem(fk)){
-            localStorage.setItem(fk,'1');
-            if(!o.cl.some(x=>x&&x.cat==='rhy'&&x.txt==='파트 고정 꾸미기')){
-              let at=-1; o.cl.forEach((x,i)=>{ if(x&&x.cat==='rhy'&&x.txt==='리듬 카피 응용') at=i; });
-              if(at<0) o.cl.forEach((x,i)=>{ if(x&&x.cat==='rhy') at=i; });
-              if(at>=0){
-                o.cl.splice(at+1,0,{cat:'rhy',chk:false,txt:'파트 고정 꾸미기',mins:'',tempo:'',set:'',pri:false,sub:fixDecorSubs(),grp:'매일',red:false});
-                localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-              }
-            }
-          }
-        }catch(e){}
-      }
-      // 장르: 톤연구 이름 변경(림샷 비율·하이햇 악센트 추가) + 수요일 '특정 멜로디 주제 삼아 꾸미기' 삭제 — 요일마다 1회, 최고 BPM 기록도 이어받기
-      {
-        const tk='drum_mig_tone_wed_v1_'+d;
-        try{
-          if(!localStorage.getItem(tk)){
-            localStorage.setItem(tk,'1');
-            let changed=false;
-            o.cl.forEach(x=>{ if(x&&x.cat==='rhy'&&x.txt==='톤연구(다이나믹 세분화)'){ x.txt='톤연구(다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)'; changed=true; } });
-            if(d===2){ const n0=o.cl.length; o.cl=o.cl.filter(x=>!(x&&x.cat==='rhy'&&x.txt==='특정 멜로디 주제 삼아 꾸미기')); if(o.cl.length!==n0) changed=true; }
-            if(changed) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-            const bm3=loadBestTempoMap();
-            if(bm3['톤연구(다이나믹 세분화)']&&!bm3['톤연구(다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)']){ bm3['톤연구(다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)']=bm3['톤연구(다이나믹 세분화)']; saveBestTempoMap(bm3); }
-          }
-        }catch(e){}
-      }
-      // 장르: '50~70정도로 리듬 치기'와 '톤연구'를 하나로 합침 — 요일마다 1회 (체크·분은 이어받고, 최고 BPM 기록도 이어받기)
-      {
-        const mgk='drum_mig_merge5070tone_v1_'+d;
-        try{
-          if(!localStorage.getItem(mgk)){
-            localStorage.setItem(mgk,'1');
-            const MERGED='50~70으로 리듬+톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)';
-            const old5070=o.cl.filter(x=>x&&x.cat==='rhy'&&x.txt==='50~70정도로 리듬 치기 (3분마다 그루브 변경)');
-            let changed=old5070.length>0;
-            o.cl=o.cl.filter(x=>!(x&&x.cat==='rhy'&&x.txt==='50~70정도로 리듬 치기 (3분마다 그루브 변경)'));
-            o.cl.forEach(x=>{
-              if(x&&x.cat==='rhy'&&(x.txt==='톤연구(다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)'||x.txt==='톤연구(다이나믹 세분화)')){
-                x.txt=MERGED; changed=true;
-                old5070.forEach(y=>{ if(y.chk) x.chk=true; if(!x.mins&&y.mins) x.mins=y.mins; });
-              }
-            });
-            if(changed) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-            const bm4=loadBestTempoMap();
-            const src=bm4['톤연구(다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)']||bm4['톤연구(다이나믹 세분화)']||bm4['50~70정도로 리듬 치기 (3분마다 그루브 변경)'];
-            if(src&&!bm4[MERGED]){ bm4[MERGED]=src; saveBestTempoMap(bm4); }
-          }
-        }catch(e){}
-      }
-      // 장르: 메트로놈 항목 앞의 '메트로놈 - ' 삭제 — 요일마다 1회, 최고 BPM 기록도 이어받기
-      {
-        const mk2='drum_mig_metro_noprefix_v1_'+d;
-        try{
-          if(!localStorage.getItem(mk2)){
-            localStorage.setItem(mk2,'1');
-            let changed=false;
-            o.cl.forEach(x=>{ if(x&&x.cat==='rhy'&&x.txt==='메트로놈 - 메트로놈 변형 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)'){ x.txt='메트로놈 변형 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)'; changed=true; } });
-            if(changed) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-            const bm5=loadBestTempoMap();
-            if(bm5['메트로놈 - 메트로놈 변형 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)']&&!bm5['메트로놈 변형 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)']){ bm5['메트로놈 변형 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)']=bm5['메트로놈 - 메트로놈 변형 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)']; saveBestTempoMap(bm5); }
-          }
-        }catch(e){}
-      }
-      // 목요일 장르: 'Fusion Jazz - 특정 멜로디 주제 삼아 꾸미기' 추가 — 저장된 목요일 데이터에 1회 (톤연구 항목 바로 아래)
-      if(d===3){
-        const fj='drum_mig_thu_fusionmelody_v1';
-        try{
-          if(!localStorage.getItem(fj)){
-            localStorage.setItem(fj,'1');
-            if(!o.cl.some(x=>x&&x.cat==='rhy'&&x.txt==='Fusion Jazz - 특정 멜로디 주제 삼아 꾸미기')){
-              let at=-1; o.cl.forEach((x,i)=>{ if(x&&x.cat==='rhy'&&typeof x.txt==='string'&&x.txt.indexOf('50~70으로 리듬+톤 연구')===0) at=i; });
-              if(at<0) o.cl.forEach((x,i)=>{ if(x&&x.cat==='rhy') at=i; });
-              if(at>=0){
-                o.cl.splice(at+1,0,{cat:'rhy',chk:false,txt:'Fusion Jazz - 특정 멜로디 주제 삼아 꾸미기',mins:'',tempo:'',set:'',pri:false,sub:[],grp:'',red:true});
-                localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-              }
-            }
-          }
-        }catch(e){}
-      }
-      // 금요일 장르: '50~70으로 리듬+' 부분 삭제 → '톤 연구 (…)' — 저장된 금요일 데이터에 1회, 최고 BPM 기록도 이어받기
-      if(d===4){
-        const fk4='drum_mig_fri_no5070prefix_v1';
-        try{
-          if(!localStorage.getItem(fk4)){
-            localStorage.setItem(fk4,'1');
-            let changed=false;
-            o.cl.forEach(x=>{ if(x&&x.cat==='rhy'&&x.txt==='50~70으로 리듬+톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)'){ x.txt='톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)'; changed=true; } });
-            if(changed) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-            const bm6=loadBestTempoMap();
-            if(bm6['50~70으로 리듬+톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)']&&!bm6['톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)']){ bm6['톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)']=bm6['50~70으로 리듬+톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)']; saveBestTempoMap(bm6); }
-          }
-        }catch(e){}
-      }
-      // '파트 고정 꾸미기'는 월·화·수·일에만 — 목·금 저장 데이터에서 1회 제거
-      if(d===3||d===4){
-        const rk='drum_mig_fixdecor_only_mtwsun_v1_'+d;
-        try{
-          if(!localStorage.getItem(rk)){
-            localStorage.setItem(rk,'1');
-            const n1=o.cl.length;
-            o.cl=o.cl.filter(x=>!(x&&x.cat==='rhy'&&x.txt==='파트 고정 꾸미기'));
-            if(o.cl.length!==n1) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-          }
-        }catch(e){}
-      }
-      // 월요일 장르: '50~70으로 리듬+' 부분 삭제 → '톤 연구 (…)' — 저장된 월요일 데이터에 1회, 최고 BPM 기록도 이어받기
-      if(d===0){
-        const mk0='drum_mig_mon_no5070prefix_v1';
-        try{
-          if(!localStorage.getItem(mk0)){
-            localStorage.setItem(mk0,'1');
-            let changed=false;
-            o.cl.forEach(x=>{ if(x&&x.cat==='rhy'&&x.txt==='50~70으로 리듬+톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)'){ x.txt='톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)'; changed=true; } });
-            if(changed) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-            const bm7=loadBestTempoMap();
-            if(bm7['50~70으로 리듬+톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)']&&!bm7['톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)']){ bm7['톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)']=bm7['50~70으로 리듬+톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)']; saveBestTempoMap(bm7); }
-          }
-        }catch(e){}
-      }
-      // 장르 '리듬 카피 사용': 뉘앙스 체크 하위 항목 4개 추가 — 요일마다 1회 (이미 하위 항목이 있으면 그대로 둠)
-      {
-        const uk='drum_mig_copyusesub_v1_'+d;
-        try{
-          if(!localStorage.getItem(uk)){
-            localStorage.setItem(uk,'1');
-            let changed=false;
-            o.cl.forEach(x=>{ if(x&&x.cat==='rhy'&&x.txt==='리듬 카피 사용'&&(!Array.isArray(x.sub)||x.sub.length===0)){ x.sub=copyUseSubs(); changed=true; } });
-            if(changed) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-          }
-        }catch(e){}
-      }
-      // 장르 '리듬 카피 응용': 사용자가 정리한 8개 목록으로 교체 (킥 바꾸기 문구 정리, 킥 위치 밀기·다른 리듬에 적용·원본↔변형 4마디 삭제) — 요일마다 1회, 직접 추가한 항목 유지
-      {
-        const g4='drum_mig_copyapplysub_groove_v4_'+d;
-        try{
-          if(!localStorage.getItem(g4)){
-            localStorage.setItem(g4,'1');
-            let changed=false;
-            const oldOnly4=COPY_APPLY_GROOVE_V3.filter(t=>COPY_APPLY_GROOVE.indexOf(t)<0);
-            const remap4={'킥 바꾸기 (손은 그대로, 킥 위치 변경·추가)':'킥 바꾸기 (킥 위치 변경·추가)'};
-            o.cl.forEach(x=>{
-              if(!(x&&x.cat==='rhy'&&x.txt==='리듬 카피 응용')) return;
-              const cur=Array.isArray(x.sub)?x.sub:[];
-              if(!cur.some(y=>y&&oldOnly4.indexOf(y.txt)>=0)) return;
-              const keepChk={}; cur.forEach(y=>{ if(y&&y.chk) keepChk[remap4[y.txt]||y.txt]=true; });
-              const custom=cur.filter(y=>y&&COPY_APPLY_GROOVE_V3.indexOf(y.txt)<0&&COPY_APPLY_GROOVE_V2.indexOf(y.txt)<0&&COPY_APPLY_GROOVE.indexOf(y.txt)<0&&COPY_APPLY_FILL.indexOf(y.txt)<0);
-              x.sub=COPY_APPLY_GROOVE.map(t=>({txt:t,chk:!!keepChk[t],sub:[]})).concat(custom);
-              changed=true;
-            });
-            if(changed) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-          }
-        }catch(e){}
-      }
-      // 장르: 목요일 'Fusion Jazz - 특정 멜로디 주제 삼아 꾸미기' 삭제, '드럼으로 멜로디 연주 · 멜로디 따라가기' → '… · 꾸미기' — 요일마다 1회, 최고 BPM 기록도 이어받기
-      {
-        const mlk='drum_mig_melody_rename_v1_'+d;
-        try{
-          if(!localStorage.getItem(mlk)){
-            localStorage.setItem(mlk,'1');
-            let changed=false;
-            if(d===3){ const n2=o.cl.length; o.cl=o.cl.filter(x=>!(x&&x.cat==='rhy'&&x.txt==='Fusion Jazz - 특정 멜로디 주제 삼아 꾸미기')); if(o.cl.length!==n2) changed=true; }
-            o.cl.forEach(x=>{ if(x&&x.cat==='rhy'&&x.txt==='드럼으로 멜로디 연주 · 멜로디 따라가기'){ x.txt='드럼으로 멜로디 연주 · 꾸미기'; changed=true; } });
-            if(changed) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-            const bm8=loadBestTempoMap();
-            if(bm8['드럼으로 멜로디 연주 · 멜로디 따라가기']&&!bm8['드럼으로 멜로디 연주 · 꾸미기']){ bm8['드럼으로 멜로디 연주 · 꾸미기']=bm8['드럼으로 멜로디 연주 · 멜로디 따라가기']; saveBestTempoMap(bm8); }
-          }
-        }catch(e){}
-      }
-      // '파트 고정 꾸미기'는 월·수·일에만 — 화요일 저장 데이터에서 1회 제거 (수요일에는 이미 있음)
-      if(d===1){
-        const tk1='drum_mig_fixdecor_no_tue_v1';
-        try{
-          if(!localStorage.getItem(tk1)){
-            localStorage.setItem(tk1,'1');
-            const n3=o.cl.length;
-            o.cl=o.cl.filter(x=>!(x&&x.cat==='rhy'&&x.txt==='파트 고정 꾸미기'));
-            if(o.cl.length!==n3) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-          }
-        }catch(e){}
-      }
-      // 파트 고정 꾸미기: 일요일 → 금요일로 이동 / 테크닉 '6연음 리듬(쉼표 넣기)' 화·목·일에 추가 — 저장된 데이터에 요일마다 1회
-      {
-        const mv='drum_mig_fix_sun2fri_six_v1_'+d;
-        try{
-          if(!localStorage.getItem(mv)){
-            localStorage.setItem(mv,'1');
-            let changed=false;
-            if(d===6){ const n4=o.cl.length; o.cl=o.cl.filter(x=>!(x&&x.cat==='rhy'&&x.txt==='파트 고정 꾸미기')); if(o.cl.length!==n4) changed=true; }
-            if(d===4 && !o.cl.some(x=>x&&x.cat==='rhy'&&x.txt==='파트 고정 꾸미기')){
-              let at=-1; o.cl.forEach((x,i)=>{ if(x&&x.cat==='rhy'&&x.txt==='리듬 카피 응용') at=i; });
-              if(at<0) o.cl.forEach((x,i)=>{ if(x&&x.cat==='rhy') at=i; });
-              if(at>=0){ o.cl.splice(at+1,0,{cat:'rhy',chk:false,txt:'파트 고정 꾸미기',mins:'',tempo:'',set:'',pri:false,sub:fixDecorSubs(),grp:'매일',red:false}); changed=true; }
-            }
-            if((d===1||d===3||d===6) && !o.cl.some(x=>x&&x.cat==='tec'&&x.txt==='6연음 리듬(쉼표 넣기)')){
-              const anchors=['4연음 5그루핑','6연음 5그루핑','6연음 4그루핑'];
-              let at2=-1; o.cl.forEach((x,i)=>{ if(x&&x.cat==='tec'&&anchors.indexOf(x.txt)>=0) at2=i; });
-              if(at2<0) o.cl.forEach((x,i)=>{ if(x&&x.cat==='tec'&&x.grp==='깊게') at2=i; });
-              if(at2>=0){ o.cl.splice(at2+1,0,{cat:'tec',chk:false,txt:'6연음 리듬(쉼표 넣기)',mins:'',tempo:'',set:'',pri:false,sub:[],grp:'깊게',red:false}); changed=true; }
-            }
-            if(changed) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-          }
-        }catch(e){}
-      }
-      // 장르 '필인 후 리듬 복귀(원 · 투 · 쓰리 · 포)' 전 요일 삭제 — 저장된 데이터에서 요일마다 1회 제거
-      {
-        const fk9='drum_mig_remove_fillreturn_v1_'+d;
-        try{
-          if(!localStorage.getItem(fk9)){
-            localStorage.setItem(fk9,'1');
-            const n9=o.cl.length;
-            o.cl=o.cl.filter(x=>!(x&&x.cat==='rhy'&&typeof x.txt==='string'&&x.txt.indexOf('필인 후 리듬 복귀')===0));
-            if(o.cl.length!==n9) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-          }
-        }catch(e){}
-      }
-      // 테크닉: '제한하기 - 1 e & a 에 들어가기' → '제한하기 - 1 & 에 들어가기' — 요일마다 1회, 최고 BPM 기록도 이어받기
-      {
-        const lk='drum_mig_limit_1and_v1_'+d;
-        try{
-          if(!localStorage.getItem(lk)){
-            localStorage.setItem(lk,'1');
-            let changed=false;
-            o.cl.forEach(x=>{ if(x&&x.cat==='tec'&&x.txt==='제한하기 - 1 e & a 에 들어가기'){ x.txt='제한하기 - 1 & 에 들어가기'; changed=true; } });
-            if(changed) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-            const bm9=loadBestTempoMap();
-            if(bm9['제한하기 - 1 e & a 에 들어가기']&&!bm9['제한하기 - 1 & 에 들어가기']){ bm9['제한하기 - 1 & 에 들어가기']=bm9['제한하기 - 1 e & a 에 들어가기']; saveBestTempoMap(bm9); }
-          }
-        }catch(e){}
-      }
-      // '6연음 리듬(쉼표 넣기)': 테크닉 → 장르(MR 연습 바로 아래)로 이동 — 화·목·일 저장 데이터에 1회, 체크·분 기록 이어받기
-      if(d===1||d===3||d===6){
-        const mk6='drum_mig_six_to_rhy_v1_'+d;
-        try{
-          if(!localStorage.getItem(mk6)){
-            localStorage.setItem(mk6,'1');
-            const T6='6연음 리듬(쉼표 넣기)';
-            const old=o.cl.find(x=>x&&x.cat==='tec'&&x.txt===T6);
-            let changed=false;
-            if(old){ o.cl=o.cl.filter(x=>x!==old); changed=true; }
-            if(!o.cl.some(x=>x&&x.cat==='rhy'&&x.txt===T6)){
-              let at=-1; o.cl.forEach((x,i)=>{ if(x&&x.cat==='rhy'&&typeof x.txt==='string'&&x.txt.indexOf('MR 연습')===0) at=i; });
-              if(at<0) o.cl.forEach((x,i)=>{ if(x&&x.cat==='rhy') at=i; });
-              if(at>=0){
-                o.cl.splice(at+1,0,{cat:'rhy',chk:!!(old&&old.chk),txt:T6,mins:(old&&old.mins)||'',tempo:(old&&old.tempo)||'',set:(old&&old.set)||'',pri:false,sub:[],grp:'깊게',red:false});
-                changed=true;
-              }
-            }
-            if(changed) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-          }
-        }catch(e){}
-      }
-      // 피지컬 '피지컬 - ' 접두어 삭제(+ 스와핑 → 스와핑 · FLRRL) / 기본기: 월·수·금 '4연음 스틱킹 · 악센트', 화·목·일 '6연음 스틱킹 · 악센트' + 모든 요일 루디먼트 — 요일마다 1회, 최고 BPM 기록 이어받기
-      {
-        const pk2='drum_mig_phy_pad_split_v1_'+d;
-        try{
-          if(!localStorage.getItem(pk2)){
-            localStorage.setItem(pk2,'1');
-            let changed=false; const renames={};
-            o.cl.forEach(x=>{
-              if(x&&x.cat==='phy'&&typeof x.txt==='string'&&x.txt.indexOf('피지컬 - ')===0){
-                const oldT=x.txt; let nt=oldT.slice('피지컬 - '.length); if(nt==='스와핑') nt='스와핑 · FLRRL';
-                x.txt=nt; renames[oldT]=nt; changed=true;
-              }
-              if(x&&x.cat==='pad'&&x.txt==='4·6연음 스틱킹 및 악센트'&&(d===1||d===3||d===6)){
-                renames[x.txt]='6연음 스틱킹 · 악센트'; x.txt='6연음 스틱킹 · 악센트'; changed=true;
-              }
-            });
-            const lastPad=()=>{ let at=-1; o.cl.forEach((x,i)=>{ if(x&&x.cat==='pad') at=i; }); return at; };
-            const addPad=(t)=>{ if(o.cl.some(x=>x&&x.cat==='pad'&&x.txt===t)) return; const at=lastPad(); if(at<0) return; o.cl.splice(at+1,0,{cat:'pad',chk:false,txt:t,mins:'',tempo:'',set:'',pri:false,sub:[],grp:'기본기 깊게',red:false}); changed=true; };
-            if(d===0||d===2||d===4) addPad('4연음 스틱킹 · 악센트');
-            if(d===1||d===3||d===6) addPad('루디먼트');
-            if(changed) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-            const bmx=loadBestTempoMap(); let bch=false;
-            Object.keys(renames).forEach(k=>{ if(bmx[k]&&!bmx[renames[k]]){ bmx[renames[k]]=bmx[k]; bch=true; } });
-            if(bch) saveBestTempoMap(bmx);
-          }
-        }catch(e){}
-      }
-      // 장르 '파트 고정 꾸미기' → '하이햇 꾸미기' (하위 항목 없음) — 요일마다 1회, 최고 BPM 기록 이어받기
-      {
-        const hk='drum_mig_fixdecor_to_hihat_v1_'+d;
-        try{
-          if(!localStorage.getItem(hk)){
-            localStorage.setItem(hk,'1');
-            let changed=false;
-            o.cl.forEach(x=>{ if(x&&x.cat==='rhy'&&x.txt==='파트 고정 꾸미기'){ x.txt='하이햇 꾸미기'; x.sub=[]; changed=true; } });
-            if(changed) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-            const bmh=loadBestTempoMap();
-            if(bmh['파트 고정 꾸미기']&&!bmh['하이햇 꾸미기']){ bmh['하이햇 꾸미기']=bmh['파트 고정 꾸미기']; saveBestTempoMap(bmh); }
-          }
-        }catch(e){}
-      }
-      // 장르 요일 재배치: 하이햇 꾸미기 월·목 / 브로큰 비트(신규) 화·금 / 6연음 리듬(쉼표 넣기) 수·일 — 저장된 데이터에 요일마다 1회
-      {
-        const rk3='drum_mig_rhy_hat_broken_six_v1_'+d;
-        try{
-          if(!localStorage.getItem(rk3)){
-            localStorage.setItem(rk3,'1');
-            let changed=false;
-            const HAT='하이햇 꾸미기', BRK='브로큰 비트', SIX='6연음 리듬(쉼표 넣기)';
-            const has=t=>o.cl.some(x=>x&&x.cat==='rhy'&&x.txt===t);
-            const drop=t=>{ const n=o.cl.length; o.cl=o.cl.filter(x=>!(x&&x.cat==='rhy'&&x.txt===t)); if(o.cl.length!==n) changed=true; };
-            const addAfter=(t,grp,prefix)=>{ if(has(t)) return; let at=-1; o.cl.forEach((x,i)=>{ if(x&&x.cat==='rhy'&&typeof x.txt==='string'&&x.txt.indexOf(prefix)===0) at=i; }); if(at<0) o.cl.forEach((x,i)=>{ if(x&&x.cat==='rhy') at=i; }); if(at<0) return; o.cl.splice(at+1,0,{cat:'rhy',chk:false,txt:t,mins:'',tempo:'',set:'',pri:false,sub:[],grp:grp,red:false}); changed=true; };
-            if(d===1){ addAfter(BRK,'매일','리듬 카피 응용'); drop(SIX); }
-            if(d===2){ drop(HAT); addAfter(SIX,'깊게','MR 연습'); }
-            if(d===3){ addAfter(HAT,'매일','리듬 카피 응용'); drop(SIX); }
-            if(d===4){ drop(HAT); addAfter(BRK,'매일','리듬 카피 응용'); }
-            if(changed) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-          }
-        }catch(e){}
-      }
-      // 피지컬: 'FLR · FRRL' → 'FLR' + 'FRRL', '스와핑 · FLRRL' → '스와핑' + 'FLRRL' 따로 항목으로 분리 — 요일마다 1회, 최고 BPM 기록은 앞 항목이 이어받음
-      {
-        const sk='drum_mig_phy_split_v1_'+d;
-        try{
-          if(!localStorage.getItem(sk)){
-            localStorage.setItem(sk,'1');
-            let changed=false; const pairs=[['FLR · FRRL','FLR','FRRL'],['스와핑 · FLRRL','스와핑','FLRRL']];
-            pairs.forEach(pr=>{
-              const i=o.cl.findIndex(x=>x&&x.cat==='phy'&&x.txt===pr[0]);
-              if(i<0) return;
-              const base=o.cl[i]; base.txt=pr[1];
-              o.cl.splice(i+1,0,{cat:'phy',chk:false,txt:pr[2],mins:'',tempo:'',set:'',pri:false,sub:[],grp:base.grp||'',red:false});
-              changed=true;
-            });
-            if(changed) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-            const bmp=loadBestTempoMap(); let bch=false;
-            [['FLR · FRRL','FLR'],['스와핑 · FLRRL','스와핑']].forEach(pr=>{ if(bmp[pr[0]]&&!bmp[pr[1]]){ bmp[pr[1]]=bmp[pr[0]]; bch=true; } });
-            if(bch) saveBestTempoMap(bmp);
-          }
-        }catch(e){}
-      }
-      // 피지컬 'FLRRL' 삭제 — 저장된 데이터에서 요일마다 1회 제거
-      {
-        const fl='drum_mig_remove_flrrl_v1_'+d;
-        try{
-          if(!localStorage.getItem(fl)){
-            localStorage.setItem(fl,'1');
-            const n8=o.cl.length;
-            o.cl=o.cl.filter(x=>!(x&&x.cat==='phy'&&x.txt==='FLRRL'));
-            if(o.cl.length!==n8) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-          }
-        }catch(e){}
-      }
-      // 화요일 장르: '솔로 빌드업 연습(…)'과 '특정 멜로디 주제 삼아 꾸미기' 삭제 — 저장된 화요일 데이터에서 1회 제거
-      if(d===1){
-        const tk2='drum_mig_tue_remove_solo_melody_v1';
-        try{
-          if(!localStorage.getItem(tk2)){
-            localStorage.setItem(tk2,'1');
-            const n7=o.cl.length;
-            o.cl=o.cl.filter(x=>!(x&&x.cat==='rhy'&&typeof x.txt==='string'&&(x.txt.indexOf('솔로 빌드업 연습')===0||x.txt==='특정 멜로디 주제 삼아 꾸미기')));
-            if(o.cl.length!==n7) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-          }
-        }catch(e){}
-      }
-      // 화요일 장르: '그루브 임팩트 카피' 추가 (리듬 카피 응용 바로 아래) — 저장된 화요일 데이터에 1회
-      if(d===1){
-        const gk2='drum_mig_tue_groove_impact_v1';
-        try{
-          if(!localStorage.getItem(gk2)){
-            localStorage.setItem(gk2,'1');
-            if(!o.cl.some(x=>x&&x.cat==='rhy'&&x.txt==='그루브 임팩트 카피')){
-              let at=-1; o.cl.forEach((x,i)=>{ if(x&&x.cat==='rhy'&&x.txt==='리듬 카피 응용') at=i; });
-              if(at<0) o.cl.forEach((x,i)=>{ if(x&&x.cat==='rhy') at=i; });
-              if(at>=0){
-                o.cl.splice(at+1,0,{cat:'rhy',chk:false,txt:'그루브 임팩트 카피',mins:'',tempo:'',set:'',pri:false,sub:[],grp:'매일',red:false});
-                localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-              }
-            }
-          }
-        }catch(e){}
-      }
-      // 피지컬 '더블킥' → '발발손손' — 요일마다 1회, 최고 BPM 기록 이어받기
-      {
-        const dk='drum_mig_doublekick_to_balbal_v1_'+d;
-        try{
-          if(!localStorage.getItem(dk)){
-            localStorage.setItem(dk,'1');
-            let changed=false;
-            o.cl.forEach(x=>{ if(x&&x.cat==='phy'&&x.txt==='더블킥'){ x.txt='발발손손'; changed=true; } });
-            if(changed) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-            const bmd=loadBestTempoMap();
-            if(bmd['더블킥']&&!bmd['발발손손']){ bmd['발발손손']=bmd['더블킥']; saveBestTempoMap(bmd); }
-          }
-        }catch(e){}
-      }
-      // 테크닉 '하이햇 인디펜던스' 삭제 — 저장된 데이터에서 요일마다 1회 제거
-      {
-        const hik='drum_mig_remove_hihat_indep_v1_'+d;
-        try{
-          if(!localStorage.getItem(hik)){
-            localStorage.setItem(hik,'1');
-            const n6=o.cl.length;
-            o.cl=o.cl.filter(x=>!(x&&x.cat==='tec'&&x.txt==='하이햇 인디펜던스'));
-            if(o.cl.length!==n6) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-          }
-        }catch(e){}
-      }
-      // 테크닉 제한하기: 월·수·금 = '1 e & a 섹션 or 필 고정 · 1 & 에 들어가기'(합침), 화·목·일 = '이동 위치 제한하기' — 요일마다 1회, 최고 BPM 기록 이어받기
-      {
-        const lk2='drum_mig_limit_alternate_v1_'+d;
-        try{
-          if(!localStorage.getItem(lk2)){
-            localStorage.setItem(lk2,'1');
-            const TGT=(d===0||d===2||d===4)?'제한하기 - 1 e & a 섹션 or 필 고정 · 1 & 에 들어가기':'제한하기 - 이동 위치 제한하기 (하이햇 금지, 탐 금지)';
-            const olds=[]; let changed=false;
-            o.cl.forEach(x=>{ if(x&&x.cat==='tec'&&typeof x.txt==='string'&&x.txt.indexOf('제한하기 - ')===0&&x.txt!==TGT){ olds.push(x.txt); x.txt=TGT; changed=true; } });
-            if(changed) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-            const bml=loadBestTempoMap();
-            if(!bml[TGT]){ const src=olds.find(t=>bml[t]); if(src){ bml[TGT]=bml[src]; saveBestTempoMap(bml); } }
-          }
-        }catch(e){}
-      }
-      // 테크닉 제한하기 중복 정리: 예전 데이터와 겹쳐 '제한하기' 항목이 여러 개 보이면 요일별 항목 1개(월·수·금 / 화·목·일)로 합침 — 요일마다 1회, 체크·분·BPM·번호 기록 이어받기
-      if(d!==5){
-        const lk3='drum_mig_limit_dedupe_v2_'+d;
-        try{
-          if(!localStorage.getItem(lk3)){
-            localStorage.setItem(lk3,'1');
-            const TGT3=(d===0||d===2||d===4)?'제한하기 - 1 e & a 섹션 or 필 고정 · 1 & 에 들어가기':'제한하기 - 이동 위치 제한하기 (하이햇 금지, 탐 금지)';
-            const isLim=x=>x&&x.cat==='tec'&&typeof x.txt==='string'&&x.txt.indexOf('제한하기')===0;
-            const lims=o.cl.filter(isLim);
-            const oldNames=lims.map(x=>x.txt);
-            let changed=false;
-            if(lims.length>0){
-              const keep=lims.find(x=>x.txt===TGT3)||lims[0];
-              lims.forEach(x=>{
-                if(x===keep) return;
-                if(x.chk) keep.chk=true;
-                if(!keep.mins&&x.mins) keep.mins=x.mins;
-                if(!keep.tempo&&x.tempo) keep.tempo=x.tempo;
-                if(!keep.set&&x.set) keep.set=x.set;
-              });
-              keep.txt=TGT3;
-              o.cl=o.cl.filter(x=>!isLim(x)||x===keep);
-              changed=true;
-            }else{
-              const row={cat:'tec',chk:false,txt:TGT3,mins:'',tempo:'',set:'',pri:false,sub:[],grp:'깊게',red:false};
-              let at=-1; o.cl.forEach((x,i)=>{ if(x&&x.cat==='tec'&&x.txt==='카피 응용') at=i; });
-              if(at>=0){ o.cl.splice(at+1,0,row); changed=true; }
-            }
-            if(changed) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-            const bm10=loadBestTempoMap();
-            if(!bm10[TGT3]){ const src=oldNames.find(t=>bm10[t]); if(src){ bm10[TGT3]=bm10[src]; saveBestTempoMap(bm10); } }
-          }
-        }catch(e){}
-      }
-      // 테크닉: 화요일 '4연음 콤비네이션' / 목요일 '6연음 콤비네이션' 추가 — 저장된 데이터에 1회 (각각 '4연음 5그루핑' / '6연음 5그루핑' 바로 위)
-      if(d===1||d===3){
-        const ck2='drum_mig_combi_tue_thu_v1_'+d;
-        try{
-          if(!localStorage.getItem(ck2)){
-            localStorage.setItem(ck2,'1');
-            const NEW=(d===1)?'4연음 콤비네이션':'6연음 콤비네이션';
-            const ANC=(d===1)?'4연음 5그루핑':'6연음 5그루핑';
-            if(!o.cl.some(x=>x&&x.cat==='tec'&&x.txt===NEW)){
-              let at=o.cl.findIndex(x=>x&&x.cat==='tec'&&x.txt===ANC);
-              if(at<0){ o.cl.forEach((x,i)=>{ if(x&&x.cat==='tec'&&x.grp==='깊게') at=i+1; }); }
-              if(at>=0){
-                o.cl.splice(at,0,{cat:'tec',chk:false,txt:NEW,mins:'',tempo:'',set:'',pri:false,sub:[],grp:'깊게',red:false});
-                localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-              }
-            }
-          }
-        }catch(e){}
-      }
-      // 기타 연습(남은 시간에 할 것들): 폴리리듬 · 메트릭 모듈레이션 · 리니어 리듬 — 요일마다 1회만 추가
-      if([0,1,2,3,4,6].includes(d)){
-        const mk='drum_mig_misc2_v1_'+d;
-        try{
-          if(!localStorage.getItem(mk)){
-            localStorage.setItem(mk,'1');
-            let changed=false;
-            ['폴리리듬','메트릭 모듈레이션','리니어 리듬'].forEach(t=>{
-              if(!o.cl.some(x=>x&&x.cat==='misc2'&&x.txt===t)){
-                o.cl.push({cat:'misc2',chk:false,txt:t,mins:'',tempo:'',set:'',pri:false,sub:[],grp:'',red:false});
-                changed=true;
-              }
-            });
-            if(changed) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
-          }
-        }catch(e){}
-      }
       // 테크닉 4연음/6연음 개편: 월·수·금 = 4연음 스틱킹·콤비네이션 / 화·목·일 = 6연음 스틱킹·콤비네이션 기본 + 요일별 추가 항목, '지금까지 연습한거로 놀기' 삭제 — 요일마다 1회, 같은 이름 항목의 체크·분·BPM 기록 이어받기
       {
         const tk46='drum_mig_tec_4_6_split_v1_'+d;
@@ -2118,13 +1464,59 @@ function loadDayCL(d){
           }
         }catch(e){}
       }
-      // 테크닉: '지금까지 연습한거로 놀기'는 항상 테크닉 맨 아래로
+      // 장르 '브로큰 비트' → '브로큰 비트 · 오프비트(포인트)' 이름 변경 — 요일마다 1회 (체크·분·BPM·최고 기록 유지)
       {
-        const ti=o.cl.findIndex(x=>x&&x.cat==='tec'&&x.txt==='지금까지 연습한거로 놀기 (남은 시간)');
-        if(ti>=0){
-          let last=-1; o.cl.forEach((x,i)=>{ if(x&&x.cat==='tec') last=i; });
-          if(last>ti){ const it=o.cl.splice(ti,1)[0]; o.cl.splice(last,0,it); }
-        }
+        const bk='drum_mig_broken_offbeat_v1_'+d;
+        try{
+          if(!localStorage.getItem(bk)){
+            localStorage.setItem(bk,'1');
+            const OLDB='브로큰 비트', NEWB='브로큰 비트 · 오프비트(포인트)';
+            let ch=false;
+            o.cl.forEach(x=>{ if(x&&x.cat==='rhy'&&x.txt===OLDB){ x.txt=NEWB; ch=true; } });
+            if(ch){
+              localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
+              try{ const bmB=loadBestTempoMap(); if(bmB[OLDB]&&!bmB[NEWB]){ bmB[NEWB]=bmB[OLDB]; saveBestTempoMap(bmB); } }catch(e2){}
+            }
+          }
+        }catch(e){}
+      }
+      // 장르 '타임 키핑 연습(… + (필))' → '타임 키핑 연습(…, 느린템포틀고 연주)' 이름 변경 — 요일마다 1회 (체크·분·BPM·최고 기록 유지)
+      {
+        const tk2='drum_mig_timekeeping_slow_v1_'+d;
+        try{
+          if(!localStorage.getItem(tk2)){
+            localStorage.setItem(tk2,'1');
+            const OLDT='타임 키핑 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)', NEWT='타임 키핑 연습(1마디~4마디 키고 끄기, n박으로 생각하기, 느린템포틀고 연주)';
+            let ch=false;
+            o.cl.forEach(x=>{ if(x&&x.cat==='rhy'&&x.txt===OLDT){ x.txt=NEWT; ch=true; } });
+            if(ch){
+              localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
+              try{ const bmT2=loadBestTempoMap(); if(bmT2[OLDT]&&!bmT2[NEWT]){ bmT2[NEWT]=bmT2[OLDT]; saveBestTempoMap(bmT2); } }catch(e2){}
+            }
+          }
+        }catch(e){}
+      }
+      // 장르 '하이햇 꾸미기' + '6연음 리듬(쉼표 넣기)' → '하이햇 꾸미기 · 6연음 리듬(쉼표 넣기)' 하나로 합침 — 요일마다 1회 (체크·분·BPM·최고 기록 유지)
+      {
+        const hk='drum_mig_merge_hat_six_v1_'+d;
+        try{
+          if(!localStorage.getItem(hk)){
+            localStorage.setItem(hk,'1');
+            const HN='하이햇 꾸미기', SN='6연음 리듬(쉼표 넣기)', MN='하이햇 꾸미기 · 6연음 리듬(쉼표 넣기)';
+            let ch=false;
+            o.cl.forEach(x=>{ if(x&&x.cat==='rhy'&&(x.txt===HN||x.txt===SN)){ x.txt=MN; ch=true; } });
+            const same=o.cl.filter(x=>x&&x.cat==='rhy'&&x.txt===MN);
+            if(same.length>1){
+              const keep=same[0];
+              same.slice(1).forEach(x=>{ if(x.chk) keep.chk=true; if(!keep.mins&&x.mins) keep.mins=x.mins; if(!keep.tempo&&x.tempo) keep.tempo=x.tempo; if(!keep.set&&x.set) keep.set=x.set; });
+              o.cl=o.cl.filter(x=>!(x&&x.cat==='rhy'&&x.txt===MN&&x!==keep));
+            }
+            if(ch){
+              localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
+              try{ const bmH=loadBestTempoMap(); const srcB=bmH[HN]||bmH[SN]; if(srcB&&!bmH[MN]){ bmH[MN]=srcB; saveBestTempoMap(bmH); } }catch(e2){}
+            }
+          }
+        }catch(e){}
       }
     }
     // 장르(리듬) 항목: 월요일 ↔ 목요일 통째로 교환 — 저장된 데이터에 1회 (한쪽만 저장돼 있으면 그쪽은 새 기본값으로 채움)
@@ -2252,9 +1644,9 @@ const MON_DEFAULT=[
   {cat:"phy",txt:"FRRL",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"phy",txt:"손발손발",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"rhy",txt:"리듬 카피 사용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"하이햇 꾸미기",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
+  {cat:"rhy",txt:"하이햇 꾸미기 · 6연음 리듬(쉼표 넣기)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"MR 연습 - Jazz · Fusion Jazz",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"rhy",txt:"타임 키핑 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
+  {cat:"rhy",txt:"타임 키핑 연습(1마디~4마디 키고 끄기, n박으로 생각하기, 느린템포틀고 연주)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"솔로 빌드업 연습 (빌드업, 선그리고 다이나믹 표현, 리듬부터 솔로)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"노래 연구후 연주하기 (멜로디 표현, 송폼 분석 다이나믹 분석 및 섹션 포인트 적기)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"드럼으로 멜로디 연주 · 꾸미기",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
@@ -2288,9 +1680,9 @@ const TUE_DEFAULT=[
   {cat:"phy",txt:"발발손손",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"phy",txt:"손발손발",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"rhy",txt:"리듬 카피 사용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"브로큰 비트",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
+  {cat:"rhy",txt:"브로큰 비트 · 오프비트(포인트)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"MR 연습 - Hip Hop · Jazz Hip Hop · R&B · Neo Soul",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"rhy",txt:"타임 키핑 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
+  {cat:"rhy",txt:"타임 키핑 연습(1마디~4마디 키고 끄기, n박으로 생각하기, 느린템포틀고 연주)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"노래 연구후 연주하기 (멜로디 표현, 송폼 분석 다이나믹 분석 및 섹션 포인트 적기)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"드럼으로 멜로디 연주 · 꾸미기",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"rhy",txt:"50~70으로 리듬+톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',red:true},
@@ -2323,7 +1715,7 @@ const WED_DEFAULT=[
   {cat:"phy",txt:"손발손발",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"rhy",txt:"리듬 카피 사용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"MR 연습 - Funk · Gospel",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"rhy",txt:"6연음 리듬(쉼표 넣기)",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"rhy",txt:"하이햇 꾸미기 · 6연음 리듬(쉼표 넣기)",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"rhy",txt:"메트로놈 변형 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"노래 연구후 연주하기 (멜로디 표현, 송폼 분석 다이나믹 분석 및 섹션 포인트 적기)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',red:true},
@@ -2356,9 +1748,9 @@ const THU_DEFAULT=[
   {cat:"phy",txt:"발발손손",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"phy",txt:"손발손발",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"rhy",txt:"리듬 카피 사용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"하이햇 꾸미기",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
+  {cat:"rhy",txt:"하이햇 꾸미기 · 6연음 리듬(쉼표 넣기)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"MR 연습 - Ballad · POP",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"rhy",txt:"타임 키핑 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
+  {cat:"rhy",txt:"타임 키핑 연습(1마디~4마디 키고 끄기, n박으로 생각하기, 느린템포틀고 연주)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"노래 연구후 연주하기 (멜로디 표현, 송폼 분석 다이나믹 분석 및 섹션 포인트 적기)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',red:true},
   {cat:"tec",txt:"카피 연습",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
@@ -2390,7 +1782,7 @@ const FRI_DEFAULT=[
   {cat:"phy",txt:"손발손발",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"rhy",txt:"리듬 카피 사용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"MR 연습 - Shuffle · Blues · Jungle",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"rhy",txt:"6연음 리듬(쉼표 넣기)",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"rhy",txt:"하이햇 꾸미기 · 6연음 리듬(쉼표 넣기)",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"rhy",txt:"메트로놈 변형 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"솔로 빌드업 연습 (빌드업, 선그리고 다이나믹 표현, 리듬부터 솔로)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"노래 연구후 연주하기 (멜로디 표현, 송폼 분석 다이나믹 분석 및 섹션 포인트 적기)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
@@ -2424,7 +1816,7 @@ const SUN_DEFAULT=[
   {cat:"phy",txt:"발발손손",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"phy",txt:"손발손발",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"rhy",txt:"리듬 카피 사용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"브로큰 비트",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
+  {cat:"rhy",txt:"브로큰 비트 · 오프비트(포인트)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"MR 연습 - Bossa Nova · Samba · Latin",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"rhy",txt:"메트로놈 변형 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"솔로 빌드업 연습 (빌드업, 선그리고 다이나믹 표현, 리듬부터 솔로)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
@@ -2537,45 +1929,19 @@ const SOLO_KEY='drum_solo_shared_v1';
 function loadSharedSolo(){
   try{return JSON.parse(localStorage.getItem(SOLO_KEY))||{prob:[]};}catch{return{prob:[]};}
 }
-// '고쳐야 할 점' 항목명을 새 텍스트로 1회 보정, 삭제된 항목도 제거 (기존 저장 데이터)
-(function migrateSoloLabels(){
-  const SOLO_LABEL_SYNC_KEY='drum_solo_label_sync_v3';
-  if(localStorage.getItem(SOLO_LABEL_SYNC_KEY)) return;
-  const RENAME_MAP={
-    '솔로 빌드업':'솔로 빌드업 때 공간 만들 때 안 절기',
-    '찹스중 킥으로 공간만들때 전다':'솔로중 킥단독 사용 및 킥 공간 만들때 흔들림 고치기'
-  };
-  const REMOVE_SET=new Set(['솔로 빌드업 때 공간 만들 때 안 절기']);
+// 문제점: '필인 타임키핑' / '톤연구(다이나믹 세분화)' / '시작 필인 다양하게 넣기' / '킥으로만 끝내는 것 고치기' 삭제 — 저장된 데이터에 1회
+(function migrateSoloRemoveV5(){
+  const KEY5='drum_solo_label_sync_v5';
+  if(localStorage.getItem(KEY5)) return;
   try{
     const data=JSON.parse(localStorage.getItem(SOLO_KEY));
     if(data && Array.isArray(data.prob)){
-      let changed=false;
-      data.prob.forEach(item=>{
-        if(item && RENAME_MAP[item.txt]){ item.txt=RENAME_MAP[item.txt]; changed=true; }
-      });
-      const filtered=data.prob.filter(item=>!(item && REMOVE_SET.has(item.txt)));
-      if(filtered.length!==data.prob.length){ data.prob=filtered; changed=true; }
-      if(changed) localStorage.setItem(SOLO_KEY,JSON.stringify(data));
-    }
-  }catch(e){}
-  try{localStorage.setItem(SOLO_LABEL_SYNC_KEY,'1');}catch(e){}
-})();
-// 문제점: '솔로중 킥단독 사용 및 킥 공간 만들때 흔들림 고치기' / '바운스 리듬 펄스' / '콤비네이션 더블 스틱킹 잘섞기' 삭제, '단어 정리(듣기 안헷갈리게하기)' 추가 — 저장된 데이터에 1회
-(function migrateSoloLabelsV4(){
-  const KEY4='drum_solo_label_sync_v4';
-  if(localStorage.getItem(KEY4)) return;
-  try{
-    const data=JSON.parse(localStorage.getItem(SOLO_KEY));
-    if(data && Array.isArray(data.prob)){
-      const drop=new Set(['솔로중 킥단독 사용 및 킥 공간 만들때 흔들림 고치기','바운스 리듬 펄스','콤비네이션 더블 스틱킹 잘섞기']);
+      const drop=new Set(['필인 타임키핑','톤연구(다이나믹 세분화)','다이나믹 세분화 하기','다이나믹 (강하게 치기만 함)','시작 필인 다양하게 넣기','킥으로만 끝내는 것 고치기']);
       const kept=data.prob.filter(item=>!(item && drop.has(item.txt)));
-      let changed=kept.length!==data.prob.length;
-      if(!kept.some(item=>item&&item.txt==='단어 정리(듣기 안헷갈리게하기)')){ kept.push({txt:'단어 정리(듣기 안헷갈리게하기)',chk:false,mins:'',tempo:'',set:''}); changed=true; }
-      data.prob=kept;
-      if(changed) localStorage.setItem(SOLO_KEY,JSON.stringify(data));
+      if(kept.length!==data.prob.length){ data.prob=kept; localStorage.setItem(SOLO_KEY,JSON.stringify(data)); }
     }
   }catch(e){}
-  try{localStorage.setItem(KEY4,'1');}catch(e){}
+  try{localStorage.setItem(KEY5,'1');}catch(e){}
 })();
 function saveSharedSolo(){
   const prob=[];
@@ -2591,13 +1957,9 @@ function loadSharedSoloDom(){
   const data=loadSharedSolo();
   document.getElementById('body-prob').innerHTML='';
   const probList=data.prob&&data.prob.length?data.prob.map(c=>(c.txt==='다이나믹 (강하게 치기만 함)'||c.txt==='다이나믹 세분화 하기')?{...c,txt:'톤연구(다이나믹 세분화)'}:c):[
-    {txt:'필인 타임키핑',chk:false,mins:'',tempo:'',set:''},
     {txt:'인터플레이',chk:false,mins:'',tempo:'',set:''},
     {txt:'찹스 오래 유지하기',chk:false,mins:'',tempo:'',set:''},
     {txt:'타임키핑',chk:false,mins:'',tempo:'',set:''},
-    {txt:'톤연구(다이나믹 세분화)',chk:false,mins:'',tempo:'',set:''},
-    {txt:'시작 필인 다양하게 넣기',chk:false,mins:'',tempo:'',set:''},
-    {txt:'킥으로만 끝내는 것 고치기',chk:false,mins:'',tempo:'',set:''},
     {txt:'작은 다이나믹에 안무너지기',chk:false,mins:'',tempo:'',set:''},
     {txt:'느린 템포에 안무너지기',chk:false,mins:'',tempo:'',set:''},
     {txt:'R,L,K 사운드 밸런스 및 다이나믹 조절',chk:false,mins:'',tempo:'',set:''},
@@ -2942,7 +2304,6 @@ function ptUpdateLabel(){
   const el=document.getElementById('practiceStartLabel');
   if(!el) return;
   if(s.startTime){
-    const elapsed=ptGetElapsed();
     const endDate=new Date(Date.now());
     const eh=String(endDate.getHours()).padStart(2,'0');
     const em=String(endDate.getMinutes()).padStart(2,'0');
@@ -2964,13 +2325,13 @@ function cdInit(){
 // ──────────────────────────────────────────────────────────
 
 // ── 드러머 데이터베이스 (요일 무관 공유) ─────────────────
-const TAG_GENRE=['재즈','모던 재즈','퓨전 재즈','알앤비','네오 소울','힙합','재즈 힙합','펑크','록','펑크록','뉴웨이브','가스펠','발라드','팝','소울','블루스','라틴','아프로쿠반','아프로캐리비안'];
-const TAG_GROOVE=['스윙','셔플','바운스','정글','8비트','16비트','6연음','8연음','트리플렛','16비트 트리플렛 계열','당김음','폴리리듬','변박','비정형 리듬','리니어','하프타임','더블타임','레이백','푸시','풀','스트레이트','필','다이내믹 필','포켓','그루브'];
+const TAG_GENRE=['재즈','모던 재즈','퓨전 재즈','알앤비','네오 소울','힙합','재즈 힙합','펑크','록','펑크록','뉴웨이브','가스펠','발라드','팝','소울','블루스','라틴','아프로쿠반 · 아프로캐리비안'];
+const TAG_GROOVE=['스윙','셔플','바운스','정글','8비트','16비트','6연음','8연음','트리플렛','당김음','폴리리듬','변박 · 비정형 리듬','리니어','하프타임','더블타임','레이백','푸시','풀','스트레이트','다이나믹 필'];
 const TAG_PURPOSE=['그루브','포켓','뉘앙스','다이나믹','고스트 노트','킥','스네어','하이햇','심벌','필인','프레이즈','악센트','인터랙션','컴핑','타임','톤','찹스','테크닉','루디먼트','디스플레이스먼트','아이디어','배리에이션','오케스트레이션'];
 const DRUMMER_DB_KEY='drum_drummer_db_v1';
 const DRUMMER_DB_DEFAULT=[
-  {name:'Larnell Lewis',tags:['재즈','모던 재즈','퓨전 재즈','알앤비','가스펠','펑크','아프로캐리비안',
-     '그루브','당김음','폴리리듬','리니어','6연음','16비트 트리플렛 계열','비정형 리듬','포켓','푸시','풀','다이내믹 필',
+  {name:'Larnell Lewis',tags:['재즈','모던 재즈','퓨전 재즈','알앤비','가스펠','펑크','아프로쿠반 · 아프로캐리비안',
+     '그루브','당김음','폴리리듬','리니어','6연음','변박 · 비정형 리듬','포켓','푸시','풀','다이나믹 필',
      '뉘앙스','다이나믹','하이햇','킥','스네어','고스트 노트','오케스트레이션','필인','악센트','인터랙션','아이디어',
      '루디먼트','찹스','테크닉','톤','프레이즈','디스플레이스먼트'],
    collab:{
@@ -2978,14 +2339,14 @@ const DRUMMER_DB_DEFAULT=[
      artists:['Pat Metheny (기타)','Gregory Porter (보컬)','Kurt Elling (보컬)','Gary Burton (비브라폰)','John Scofield (기타)','Benny Golson (색소폰)','Lisa Fischer (보컬)','Lalah Hathaway (보컬)','Etienne Charles (트럼펫)','Quincy Jones (프로듀서·작곡가)','Jacob Collier (보컬·멀티악기)','Laila Biali (보컬·피아노)','Molly Johnson (보컬)','Fred Hammond (보컬·베이스)','Michael Brecker (색소폰)','Dave Holland (베이스)','Dave Liebman (색소폰)','Steve Gadd (드럼)','Tim Ries (색소폰, The Rolling Stones)','Glenn Lewis (보컬)','Jully Black (보컬)','Matt Dusk (보컬)','Kellylee Evans (보컬)','Joy Lapps (스틸팬)','Mohini Dey (베이스)']
    }},
   {name:'Benny Greb',tags:['재즈','퓨전 재즈','펑크','록','뉴웨이브','펑크록',
-     '그루브','포켓','필','다이내믹 필','리니어','당김음','디스플레이스먼트','스트레이트','16비트',
+     '그루브','포켓','다이나믹 필','리니어','당김음','디스플레이스먼트','스트레이트','16비트',
      '고스트 노트','다이나믹','뉘앙스','테크닉','찹스','톤','오케스트레이션','인터랙션','프레이즈','하이햇','킥','스네어','아이디어','필인','악센트'],
    collab:{
      bands:['Moving Parts (본인 리더 밴드) — 퓨전 · 펑크','Benny Greb Brass Band (본인 브라스 밴드) — 재즈 · 펑크','The Ron Spielman Trio — 록 · 블루스','Jerobeam — 펑크','NDR Bigband (Frank Zappa Project) — 퓨전 빅밴드','Strom & Wasser — 어쿠스틱 펑크'],
      artists:['Wayne Krantz (기타)','Stoppok (보컬·기타)','Sabri Tulug Tirpan (트럼펫)','Christian von Richthofen (퍼커션·차량 타악기 콜라보)','Cathy Rich (Buddy Rich Big Band 리더, 특별 게스트로 초청)']
    }},
   {name:'John Blackwell',tags:['재즈','퓨전 재즈','알앤비','펑크','팝','소울',
-     '그루브','포켓','필','다이내믹 필','16비트','당김음','리니어','더블타임','스트레이트','하프타임',
+     '그루브','포켓','다이나믹 필','16비트','당김음','리니어','더블타임','스트레이트','하프타임',
      '뉘앙스','다이나믹','고스트 노트','킥','스네어','하이햇','심벌','필인','프레이즈','악센트','인터랙션',
      '찹스','테크닉','오케스트레이션','배리에이션','타임'],
    collab:{
@@ -3026,6 +2387,19 @@ function loadDrummerDB(){
     });
     saveDrummerDB();
     try{localStorage.setItem(FULL_SYNC_KEY,'1');}catch(e){}
+  }
+  // 태그 정리(중복·유사 태그 합침) — 저장된 드러머 태그에 1회 적용 (직접 고른 태그는 그대로 유지)
+  const TAGMERGE_KEY='drum_drummer_tagmerge_v1';
+  if(!localStorage.getItem(TAGMERGE_KEY)){
+    const TAG_MERGE_MAP={'필':'필인','16비트 트리플렛 계열':'6연음','다이내믹 필':'다이나믹 필','변박':'변박 · 비정형 리듬','비정형 리듬':'변박 · 비정형 리듬','아프로쿠반':'아프로쿠반 · 아프로캐리비안','아프로캐리비안':'아프로쿠반 · 아프로캐리비안'};
+    drummerDB.forEach(d=>{
+      if(!d||!Array.isArray(d.tags)) return;
+      const out=[];
+      d.tags.forEach(t=>{ const n=TAG_MERGE_MAP[t]||t; if(!out.includes(n)) out.push(n); });
+      d.tags=out;
+    });
+    saveDrummerDB();
+    try{localStorage.setItem(TAGMERGE_KEY,'1');}catch(e){}
   }
 }
 function saveDrummerDB(){
