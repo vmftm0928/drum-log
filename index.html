@@ -353,17 +353,14 @@ ex) 필인 끝에 탐 accent 더 강조하기" rows="7"></textarea></div>
 <div>
 <div class="cath pad">🥁 기본기 <input type="hidden" class="cattime" id="cattime-pad"><span class="cattime-sw"><span class="cattime-disp" id="cattime-disp-pad">00:00/30:00</span><button type="button" class="cattime-btn" id="cattime-btn-pad" onclick="catSwToggle('pad')">▶</button><button type="button" class="cattime-btn reset" onclick="catSwReset('pad')">↺</button></span></div>
 <table class="clt"><thead><tr><th style="width:24px"></th><th>연습 항목</th><th class="tc" style="width:72px">시간(분)</th><th class="tc" style="width:72px">TEMPO</th><th class="tc" style="width:60px">번호</th></tr></thead><tbody id="body-pad"></tbody></table>
-<button class="addbtn" onclick="addRow('pad','')">+ 기본기 항목 추가</button>
 </div>
 <div>
 <div class="cath phy">💪 피지컬 <input type="hidden" class="cattime" id="cattime-phy"><span class="cattime-sw"><span class="cattime-disp" id="cattime-disp-phy">00:00/30:00</span><button type="button" class="cattime-btn" id="cattime-btn-phy" onclick="catSwToggle('phy')">▶</button><button type="button" class="cattime-btn reset" onclick="catSwReset('phy')">↺</button></span></div>
 <table class="clt"><thead><tr><th style="width:24px"></th><th>연습 항목</th><th class="tc" style="width:72px">시간(분)</th><th class="tc" style="width:72px">TEMPO</th><th class="tc" style="width:60px">번호</th></tr></thead><tbody id="body-phy"></tbody></table>
-<button class="addbtn" onclick="addRow('phy','')">+ 피지컬 항목 추가</button>
 </div>
 <div>
 <div class="cath" style="background:rgba(245,158,11,.13);color:#fbbf24;border-left:3px solid #f59e0b">🏆 입시 <input type="hidden" class="cattime" id="cattime-exam"><span class="cattime-sw"><span class="cattime-disp" id="cattime-disp-exam">00:00/120:00</span><button type="button" class="cattime-btn" id="cattime-btn-exam" onclick="catSwToggle('exam')">▶</button><button type="button" class="cattime-btn reset" onclick="catSwReset('exam')">↺</button></span></div>
 <table class="clt"><thead><tr><th style="width:24px"></th><th>연습 항목</th><th class="tc" style="width:72px">시간(분)</th><th class="tc" style="width:72px">TEMPO</th><th class="tc" style="width:60px">번호</th></tr></thead><tbody id="body-exam"></tbody></table>
-<button class="addbtn" onclick="addRow('exam','')">+ 입시 항목 추가</button>
 </div>
 <div>
 <div class="cath rhy">🎵 장르 <input type="hidden" class="cattime" id="cattime-rhy"><span class="cattime-sw"><span class="cattime-disp" id="cattime-disp-rhy">00:00/90:00</span><button type="button" class="cattime-btn" id="cattime-btn-rhy" onclick="catSwToggle('rhy')">▶</button><button type="button" class="cattime-btn reset" onclick="catSwReset('rhy')">↺</button></span>
@@ -373,7 +370,6 @@ ex) 필인 끝에 탐 accent 더 강조하기" rows="7"></textarea></div>
 </div>
 </div>
 <table class="clt"><thead><tr><th style="width:24px"></th><th>연습 항목</th></tr></thead><tbody id="body-rhy"></tbody></table>
-<button class="addbtn" onclick="addRow('rhy','')">+ 장르 항목 추가</button>
 </div>
 <div>
 <div class="cath tec">⚡ 테크닉 <input type="hidden" class="cattime" id="cattime-tec"><span class="cattime-sw"><span class="cattime-disp" id="cattime-disp-tec">00:00/150:00</span><button type="button" class="cattime-btn" id="cattime-btn-tec" onclick="catSwToggle('tec')">▶</button><button type="button" class="cattime-btn reset" onclick="catSwReset('tec')">↺</button></span>
@@ -383,22 +379,18 @@ ex) 필인 끝에 탐 accent 더 강조하기" rows="7"></textarea></div>
 </div>
 </div>
 <table class="clt"><thead><tr><th style="width:24px"></th><th>연습 항목</th><th class="tc" style="width:72px">시간(분)</th><th class="tc" style="width:72px">TEMPO</th><th class="tc" style="width:60px">번호</th></tr></thead><tbody id="body-tec"></tbody></table>
-<button class="addbtn" onclick="addRow('tec','')">+ 테크닉 항목 추가</button>
 </div>
 <div>
 <div class="cath" style="background:rgba(239,68,68,.13);color:#f87171;border-left:3px solid #ef4444">🔧 문제점 / 고쳐야할점 <input type="hidden" class="cattime" id="cattime-prob"><span class="cattime-sw"><span class="cattime-disp" id="cattime-disp-prob">00:00/30:00</span><button type="button" class="cattime-btn" id="cattime-btn-prob" onclick="catSwToggle('prob')">▶</button><button type="button" class="cattime-btn reset" onclick="catSwReset('prob')">↺</button></span></div>
 <table class="clt"><thead><tr><th style="width:24px"></th><th>항목</th><th class="tc" style="width:72px">시간(분)</th><th class="tc" style="width:72px">TEMPO</th><th class="tc" style="width:60px">번호</th></tr></thead><tbody id="body-prob"></tbody></table>
-<button class="addbtn" onclick="addRow('prob','')">+ 문제점 항목 추가</button>
 </div>
 <div>
 <div class="cath" style="background:rgba(6,182,212,.13);color:#22d3ee;border-left:3px solid #22d3ee">📚 교재 <input type="hidden" class="cattime" id="cattime-book"><span class="cattime-sw"><span class="cattime-disp" id="cattime-disp-book">00:00/30:00</span><button type="button" class="cattime-btn" id="cattime-btn-book" onclick="catSwToggle('book')">▶</button><button type="button" class="cattime-btn reset" onclick="catSwReset('book')">↺</button></span></div>
 <table class="clt"><thead><tr><th style="width:24px"></th><th>연습 항목</th><th class="tc" style="width:72px">시간(분)</th><th class="tc" style="width:72px">TEMPO</th><th class="tc" style="width:60px">번호</th></tr></thead><tbody id="body-book"></tbody></table>
-<button class="addbtn" onclick="addRow('book','')">+ 교재 항목 추가</button>
 </div>
 <div>
 <div class="cath etc">음악성 <input type="hidden" class="cattime" id="cattime-etc"><span class="cattime-sw"><span class="cattime-disp" id="cattime-disp-etc">00:00/60:00</span><button type="button" class="cattime-btn" id="cattime-btn-etc" onclick="catSwToggle('etc')">▶</button><button type="button" class="cattime-btn reset" onclick="catSwReset('etc')">↺</button></span></div>
 <table class="clt"><thead><tr><th style="width:24px"></th><th>연습 항목</th><th class="tc" style="width:72px">시간(분)</th></tr></thead><tbody id="body-etc"></tbody></table>
-<button class="addbtn" onclick="addRow('etc','')">+ 음악성 항목 추가</button>
 </div>
 <div style="display:flex;align-items:center;gap:8px;padding:9px 12px;background:rgba(20,184,166,.08);border:1px dashed rgba(20,184,166,.35);border-radius:8px;cursor:pointer;-webkit-tap-highlight-color:transparent" onclick="toggleExtra()">
 <span style="font-size:.75rem;color:#2dd4bf;font-weight:700;letter-spacing:1px;font-family:'Space Mono',monospace">⏳ 남은 시간에 할 것들</span>
@@ -408,7 +400,6 @@ ex) 필인 끝에 탐 accent 더 강조하기" rows="7"></textarea></div>
 <div>
 <div class="cath" style="background:rgba(20,184,166,.13);color:#2dd4bf;border-left:3px solid #14b8a6">🥁 기타 연습 <input type="hidden" class="cattime" id="cattime-misc2"><span class="cattime-sw"><span class="cattime-disp" id="cattime-disp-misc2">00:00</span><button type="button" class="cattime-btn" id="cattime-btn-misc2" onclick="catSwToggle('misc2')">▶</button><button type="button" class="cattime-btn reset" onclick="catSwReset('misc2')">↺</button></span></div>
 <table class="clt"><thead><tr><th style="width:24px"></th><th>연습 항목</th><th class="tc" style="width:72px">시간(분)</th><th class="tc" style="width:72px">TEMPO</th><th class="tc" style="width:60px">번호</th></tr></thead><tbody id="body-misc2"></tbody></table>
-<button class="addbtn" onclick="addRow('misc2','')">+ 기타 연습 항목 추가</button>
 </div>
 </div>
 </div>
@@ -1036,7 +1027,7 @@ function importBackupFile(input){
   reader.readAsText(file);
 }
 // 카테고리별 목표 시간(분) — 목표가 있는 카테고리만 "경과/목표" 형식으로 표시
-const CAT_TARGET_MIN={pad:30,phy:30,exam:120,rhy:90,tec:150,prob:60,book:60,etc:60};
+const CAT_TARGET_MIN={pad:30,phy:30,exam:120,rhy:150,tec:150,prob:60,book:60,etc:60};
 const CAT_TARGET_DAY_OVERRIDE={}; // 요일별 예외 없음 (전체 요일 동일 배분)
 function catSwTargetMin(cat){
   const ov=CAT_TARGET_DAY_OVERRIDE[currentDay];
@@ -1399,6 +1390,18 @@ function loadDayCL(d){
           }
         }catch(e){}
       }
+      // 장르 '필인 후 그루브 복귀' 삭제 — 저장된 데이터에 요일마다 1회
+      {
+        const fk='drum_mig_remove_fill_return_v1_'+d;
+        try{
+          if(!localStorage.getItem(fk)){
+            localStorage.setItem(fk,'1');
+            const n=o.cl.length;
+            o.cl=o.cl.filter(x=>!(x&&x.cat==='rhy'&&typeof x.txt==='string'&&x.txt.indexOf('필인 후 그루브 복귀')===0));
+            if(o.cl.length!==n) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
+          }
+        }catch(e){}
+      }
       // 월요일 장르: '타임 키핑 연습(…)' 추가 (MR 연습 바로 아래) — 저장된 월요일 데이터에 1회
       if(d===0){
         const tmk='drum_mig_add_timekeeping_mon_v1';
@@ -1486,7 +1489,7 @@ function loadDayCL(d){
         try{
           if(!localStorage.getItem(tk2)){
             localStorage.setItem(tk2,'1');
-            const OLDT='타임 키핑 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)', NEWT='타임 키핑 연습(1마디~4마디 키고 끄기, n박으로 생각하기, 느린템포틀고 연주)';
+            const OLDT='타임 키핑 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)', NEWT='그루브 연습 (메트로놈 키고 끄기, n박으로 생각하기, 느린템포틀고 빠르게 연주, 같은 리듬 유지)';
             let ch=false;
             o.cl.forEach(x=>{ if(x&&x.cat==='rhy'&&x.txt===OLDT){ x.txt=NEWT; ch=true; } });
             if(ch){
@@ -1570,6 +1573,339 @@ function loadDayCL(d){
     return o;
   }catch(e){return null;}
 }
+
+// ── 장르(rhy) 정리: 일요일=기존 목요일 장르(기존 일요일 장르 삭제) / 목요일=화요일과 동일 / 금요일=수요일과 동일 — 저장된 데이터에 1회 ──
+function migrateGenreCopyV1(){
+  const MK='drum_mig_genre_copy_thu_sun_fri_v1';
+  try{
+    if(localStorage.getItem(MK)) return;
+    localStorage.setItem(MK,'1');
+    // 예전 요일 교환 마이그레이션이 뒤늦게 실행돼 결과를 뒤집지 않도록 완료 처리
+    localStorage.setItem('drum_mig_swap_rhy_mon_thu_v1','1');
+    localStorage.setItem('drum_mig_swap_rhy_fri_sun_v1','1');
+    const isRhy=x=>x&&x.cat==='rhy';
+    const defRows=list=>list.filter(isRhy).map(c=>({cat:'rhy',chk:false,txt:c.txt,mins:'',tempo:'',set:'',pri:false,sub:[],grp:c.grp||'',red:!!c.red}));
+    const clean=rows=>rows.map(x=>Object.assign(JSON.parse(JSON.stringify(x)),{chk:false,mins:'',tempo:'',set:''}));
+    const get=d=>{ const o=loadDayCL(d); return (o&&Array.isArray(o.cl))?o:null; };
+    const tue=get(1), wed=get(2), thu=get(3), fri=get(4), sun=get(6);
+    // 저장 데이터가 없는 요일은 앱이 새 기본값을 쓰므로 건드리지 않음
+    const rhyOf=(o,def)=>o?o.cl.filter(isRhy):defRows(def);
+    const newSun=thu?thu.cl.filter(isRhy):defRows(THU_DEFAULT_OLD_RHY()); // 기존 목요일 장르(그대로 이동)
+    const newThu=clean(rhyOf(tue,TUE_DEFAULT));
+    const newFri=clean(rhyOf(wed,WED_DEFAULT));
+    const put=(o,d,rows)=>{
+      if(!o) return;
+      const first=o.cl.findIndex(isRhy);
+      const rest=o.cl.filter(x=>!isRhy(x));
+      const at=first>=0?Math.min(first,rest.length):rest.length;
+      rest.splice(at,0,...JSON.parse(JSON.stringify(rows)));
+      o.cl=rest;
+      localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
+    };
+    put(sun,6,newSun); put(thu,3,newThu); put(fri,4,newFri);
+  }catch(e){}
+}
+// 기존 목요일 장르 기본값 (일요일 기본값으로 이동된 것과 동일)
+function THU_DEFAULT_OLD_RHY(){ return SUN_DEFAULT; }
+
+// ── 일요일 장르 = 월요일 장르 / 모든 요일에 '자유 연습(1시간)' 항목 추가 — 저장된 데이터에 1회 ──
+function migrateSunFreeV2(){
+  const MK='drum_mig_sun_mon_free_v2';
+  try{
+    if(localStorage.getItem(MK)) return;
+    localStorage.setItem(MK,'1');
+    localStorage.setItem('drum_mig_swap_rhy_mon_thu_v1','1');
+    localStorage.setItem('drum_mig_swap_rhy_fri_sun_v1','1');
+    const isRhy=x=>x&&x.cat==='rhy';
+    const get=d=>{ const o=loadDayCL(d); return (o&&Array.isArray(o.cl))?o:null; };
+    const mon=get(0), sun=get(6);
+    if(sun){
+      const src=mon?mon.cl.filter(isRhy):MON_DEFAULT.filter(isRhy).map(c=>({cat:'rhy',chk:false,txt:c.txt,mins:'',tempo:'',set:'',pri:false,sub:[],grp:c.grp||'',red:!!c.red}));
+      const rows=src.map(x=>Object.assign(JSON.parse(JSON.stringify(x)),{chk:false,mins:'',tempo:'',set:''}));
+      const first=sun.cl.findIndex(isRhy);
+      const rest=sun.cl.filter(x=>!isRhy(x));
+      rest.splice(first>=0?Math.min(first,rest.length):rest.length,0,...rows);
+      sun.cl=rest;
+      localStorage.setItem(getDayCLKey(6),JSON.stringify(sun));
+    }
+    [0,1,2,3,4,6].forEach(d=>{
+      const o=get(d); if(!o) return;
+      if(o.cl.some(x=>x&&x.cat==='free')) return;
+      const def=(DAY_DEFAULTS[d]||[]).filter(c=>c.cat==='free');
+      if(!def.length) return;
+      let last=-1; o.cl.forEach((x,i)=>{ if(x&&x.cat==='etc') last=i; });
+      o.cl.splice(last>=0?last+1:o.cl.length,0,...def.map(c=>({cat:'free',chk:false,txt:c.txt,mins:'',tempo:'',set:'',pri:false,sub:[],grp:'',red:false})));
+      localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
+    });
+  }catch(e){}
+}
+
+// ── 일요일 장르: '하이햇 꾸미기 · 6연음 리듬(쉼표 넣기)' → '브로큰 비트 · 오프비트(포인트)' — 저장된 일요일 데이터에 1회 (체크·분 기록 유지) ──
+function migrateSunBrokenV3(){
+  const MK='drum_mig_sun_broken_v3';
+  try{
+    if(localStorage.getItem(MK)) return;
+    localStorage.setItem(MK,'1');
+    const o=loadDayCL(6);
+    if(!o||!Array.isArray(o.cl)) return;
+    const OLDN='하이햇 꾸미기 · 6연음 리듬(쉼표 넣기)', NEWN='브로큰 비트 · 오프비트(포인트)';
+    let ch=false;
+    o.cl.forEach(x=>{ if(x&&x.cat==='rhy'&&x.txt===OLDN){ x.txt=NEWN; ch=true; } });
+    if(ch) localStorage.setItem(getDayCLKey(6),JSON.stringify(o));
+  }catch(e){}
+}
+
+// ── '자유 연습(1시간)' 카테고리를 장르로 합침 + 화·목 장르에 '레이백 · 포켓 연습' 추가 — 저장된 데이터에 1회 ──
+function migrateFreeToGenreV4(){
+  const MK='drum_mig_free_to_genre_v4';
+  try{
+    if(localStorage.getItem(MK)) return;
+    localStorage.setItem(MK,'1');
+    localStorage.setItem('drum_mig_swap_rhy_mon_thu_v1','1');
+    localStorage.setItem('drum_mig_swap_rhy_fri_sun_v1','1');
+    const LAY='레이백 · 포켓 연습 (녹음 후 레퍼런스와 비교)';
+    const isRhy=x=>x&&x.cat==='rhy';
+    for(let d=0;d<7;d++){
+      const o=loadDayCL(d);
+      if(!o||!Array.isArray(o.cl)) continue;
+      let changed=false;
+      const free=o.cl.filter(x=>x&&x.cat==='free');
+      let rest=o.cl.filter(x=>!(x&&x.cat==='free'));
+      let rows=free.map(x=>Object.assign({},x,{cat:'rhy',grp:x.grp||'깊게'}));
+      if(d===3) rows=rows.map(x=>Object.assign({},x,{txt:LAY})); // 목요일 = 화요일과 동일
+      if(free.length) changed=true;
+      rows=rows.filter(x=>!rest.some(y=>isRhy(y)&&y.txt===x.txt));
+      const insertAfter=(pred,row)=>{
+        let at=-1; rest.forEach((y,i)=>{ if(pred(y)) at=i; });
+        if(at<0) rest.forEach((y,i)=>{ if(isRhy(y)) at=i; });
+        rest.splice(at<0?rest.length:at+1,0,row);
+      };
+      rows.forEach(r=>{
+        if(r.txt===LAY) insertAfter(y=>isRhy(y)&&typeof y.txt==='string'&&y.txt.indexOf('MR 연습 - Hip Hop')===0,r);
+        else insertAfter(y=>isRhy(y)&&!y.red,r);
+      });
+      if((d===1||d===3)&&!rest.some(y=>isRhy(y)&&y.txt===LAY)){
+        insertAfter(y=>isRhy(y)&&typeof y.txt==='string'&&y.txt.indexOf('MR 연습 - Hip Hop')===0,{cat:'rhy',chk:false,txt:LAY,mins:'',tempo:'',set:'',pri:false,sub:[],grp:'깊게',red:false});
+        changed=true;
+      }
+      if(changed){ o.cl=rest; localStorage.setItem(getDayCLKey(d),JSON.stringify(o)); }
+    }
+  }catch(e){}
+}
+
+// ── 장르: '레이백 · 포켓 연습' → '레이백 · 고스트 · 포켓 연습', 자유 연습 항목 이름 → '자유연습' — 저장된 데이터에 1회 ──
+function migrateLaybackFreeV5(){
+  const MK='drum_mig_layback_ghost_free_v5';
+  try{
+    if(localStorage.getItem(MK)) return;
+    localStorage.setItem(MK,'1');
+    localStorage.setItem('drum_mig_swap_rhy_mon_thu_v1','1');
+    localStorage.setItem('drum_mig_swap_rhy_fri_sun_v1','1');
+    const OLDL='레이백 · 포켓 연습 (녹음 후 레퍼런스와 비교)', NEWL='레이백 · 고스트 · 포켓 연습 (녹음 후 레퍼런스와 비교)';
+    const FREES=['폴리리듬','리니어 리듬','메트릭 모듈레이션','녹음 후 레퍼런스와 A/B 비교'];
+    const isRhy=x=>x&&x.cat==='rhy';
+    for(let d=0;d<7;d++){
+      const o=loadDayCL(d);
+      if(!o||!Array.isArray(o.cl)) continue;
+      let ch=false;
+      o.cl.forEach(x=>{
+        if(!isRhy(x)) return;
+        if(x.txt===OLDL){ x.txt=NEWL; ch=true; }
+        else if(FREES.indexOf(x.txt)>=0){ x.txt='자유연습'; ch=true; }
+      });
+      // 힙합이 들어간 MR 연습이 있는 요일에는 레이백·고스트·포켓 연습이 항상 있도록
+      const hasHip=o.cl.some(x=>isRhy(x)&&typeof x.txt==='string'&&x.txt.indexOf('MR 연습')===0&&x.txt.indexOf('Hip Hop')>=0);
+      if(hasHip&&!o.cl.some(x=>isRhy(x)&&x.txt===NEWL)){
+        let at=-1; o.cl.forEach((x,i)=>{ if(isRhy(x)&&x.txt.indexOf('MR 연습')===0&&x.txt.indexOf('Hip Hop')>=0) at=i; });
+        o.cl.splice(at+1,0,{cat:'rhy',chk:false,txt:NEWL,mins:'',tempo:'',set:'',pri:false,sub:[],grp:'깊게',red:false});
+        ch=true;
+      }
+      if(ch) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
+    }
+  }catch(e){}
+}
+
+// ── 모든 요일의 항목 순서를 비슷하게 정렬 (기본기·장르·테크닉) — 저장된 데이터에 1회 ──
+function sortRankDrum(cat,t){
+  t=t||'';
+  if(cat==='rhy'){
+    if(t.indexOf('리듬 카피 사용')===0) return 1;
+    if(t.indexOf('브로큰 비트')===0||t.indexOf('하이햇 꾸미기')===0) return 2;
+    if(t.indexOf('MR 연습')===0) return 3;
+    if(t.indexOf('모든 템포 필인')===0) return 3;
+    if(t.indexOf('레이백')===0) return 4;
+    if(t.indexOf('타임 키핑')===0||t.indexOf('그루브 연습')===0||t.indexOf('메트로놈 변형')===0) return 5;
+    if(t.indexOf('솔로 빌드업')===0) return 6;
+    if(t.indexOf('노래 연구후')===0) return 7;
+    if(t.indexOf('드럼으로 멜로디')===0) return 8;
+    if(t.indexOf('톤 연구')===0||t.indexOf('50~70으로')===0) return 9;
+    if(t==='자유연습') return 11;
+    return 10;
+  }
+  if(cat==='tec'){
+    if(t==='카피 연습') return 1;
+    if(t.indexOf('제한하기')===0) return 2;
+    if(t==='콜 앤 리스폰'||t==='리듬 모티브 반복') return 3;
+    if(t==='4연음 스틱킹'||t==='6연음 스틱킹') return 4;
+    if(t.indexOf('콤비네이션')>=0) return 5;
+    return 6;
+  }
+  if(cat==='pad'){
+    if(t.indexOf('싱글')===0) return 1;
+    if(t.indexOf('더블')===0) return 2;
+    if(t.indexOf('트리플')===0||t.indexOf('핑거링')===0) return 3;
+    if(t.indexOf('스틱킹 · 악센트')>=0) return 4;
+    if(t.indexOf('루디먼트')===0) return 5;
+    return 6;
+  }
+  return 0;
+}
+function migrateSortOrderV6(){
+  const MK='drum_mig_sort_order_v6';
+  try{
+    if(localStorage.getItem(MK)) return;
+    localStorage.setItem(MK,'1');
+    localStorage.setItem('drum_mig_swap_rhy_mon_thu_v1','1');
+    localStorage.setItem('drum_mig_swap_rhy_fri_sun_v1','1');
+    for(let d=0;d<7;d++){
+      const o=loadDayCL(d);
+      if(!o||!Array.isArray(o.cl)) continue;
+      ['rhy','tec','pad'].forEach(cat=>{
+        const idx=[]; o.cl.forEach((x,i)=>{ if(x&&x.cat===cat) idx.push(i); });
+        const rows=idx.map((i,n)=>({x:o.cl[i],n}));
+        rows.sort((a,b)=>(sortRankDrum(cat,a.x.txt)-sortRankDrum(cat,b.x.txt))||(a.n-b.n));
+        idx.forEach((i,k)=>{ o.cl[i]=rows[k].x; });
+      });
+      localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
+    }
+  }catch(e){}
+}
+
+// ── 장르: '타임 키핑 연습(…)' → '그루브 연습 (…)' 이름 변경 — 저장된 데이터에 1회 (체크·분·BPM 유지) ──
+function migrateGrooveV7(){
+  const MK='drum_mig_groove_rename_v7';
+  try{
+    if(localStorage.getItem(MK)) return;
+    localStorage.setItem(MK,'1');
+    const NEWN='그루브 연습 (메트로놈 키고 끄기, n박으로 생각하기, 느린템포틀고 빠르게 연주, 같은 리듬 유지)';
+    for(let d=0;d<7;d++){
+      const o=loadDayCL(d);
+      if(!o||!Array.isArray(o.cl)) continue;
+      let ch=false;
+      o.cl.forEach(x=>{ if(x&&x.cat==='rhy'&&typeof x.txt==='string'&&x.txt.indexOf('타임 키핑 연습')===0){ x.txt=NEWN; ch=true; } });
+      if(ch) localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
+    }
+  }catch(e){}
+}
+
+// ── 장르: 그루브 연습 뒤에 '+ 톤 연구(…)' 합치고 따로 있던 톤 연구 항목 삭제 — 그루브 연습이 있는 요일만, 저장된 데이터에 1회 ──
+function migrateGrooveToneV8(){
+  const MK='drum_mig_groove_tone_v8';
+  try{
+    if(localStorage.getItem(MK)) return;
+    localStorage.setItem(MK,'1');
+    const TONE=' + 톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)';
+    const isGroove=x=>x&&x.cat==='rhy'&&typeof x.txt==='string'&&x.txt.indexOf('그루브 연습')===0;
+    const isTone=x=>x&&x.cat==='rhy'&&typeof x.txt==='string'&&(x.txt.indexOf('톤 연구')===0||x.txt.indexOf('50~70으로 리듬+톤 연구')===0);
+    for(let d=0;d<7;d++){
+      const o=loadDayCL(d);
+      if(!o||!Array.isArray(o.cl)||!o.cl.some(isGroove)) continue;
+      o.cl.forEach(x=>{ if(isGroove(x)&&x.txt.indexOf('톤 연구')<0) x.txt=x.txt+TONE; });
+      o.cl=o.cl.filter(x=>!isTone(x));
+      localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
+    }
+  }catch(e){}
+}
+
+// ── 수·금 장르: '메트로놈 변형 연습(…)' → 그루브 연습 + 톤 연구로 변경, 따로 있던 톤 연구 삭제 — 저장된 데이터에 1회 (체크 유지) ──
+function migrateMetroToGrooveV9(){
+  const MK='drum_mig_metro_to_groove_v9';
+  try{
+    if(localStorage.getItem(MK)) return;
+    localStorage.setItem(MK,'1');
+    const NEWN='그루브 연습 (메트로놈 키고 끄기, n박으로 생각하기, 느린템포틀고 빠르게 연주, 같은 리듬 유지) + 톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)';
+    const isMetro=x=>x&&x.cat==='rhy'&&typeof x.txt==='string'&&x.txt.indexOf('메트로놈 변형 연습')===0;
+    const isTone=x=>x&&x.cat==='rhy'&&typeof x.txt==='string'&&(x.txt.indexOf('톤 연구')===0||x.txt.indexOf('50~70으로 리듬+톤 연구')===0);
+    for(let d=0;d<7;d++){
+      const o=loadDayCL(d);
+      if(!o||!Array.isArray(o.cl)||!o.cl.some(isMetro)) continue;
+      o.cl.forEach(x=>{ if(isMetro(x)) x.txt=NEWN; });
+      o.cl=o.cl.filter(x=>!isTone(x));
+      localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
+    }
+  }catch(e){}
+}
+
+// ── 펑크·가스펠 MR 연습이 있는 요일에 '모든 템포 필인' 항목 추가 (MR 연습 바로 아래) — 저장된 데이터에 1회 ──
+function migrateFillsV10(){
+  const MK='drum_mig_all_tempo_fills_v10';
+  try{
+    if(localStorage.getItem(MK)) return;
+    localStorage.setItem(MK,'1');
+    const N='모든 템포 필인';
+    const isMR=x=>x&&x.cat==='rhy'&&typeof x.txt==='string'&&x.txt.indexOf('MR 연습')===0&&(x.txt.indexOf('Funk')>=0||x.txt.indexOf('Gospel')>=0);
+    for(let d=0;d<7;d++){
+      const o=loadDayCL(d);
+      if(!o||!Array.isArray(o.cl)) continue;
+      const at=o.cl.findIndex(isMR);
+      if(at<0||o.cl.some(x=>x&&x.cat==='rhy'&&x.txt===N)) continue;
+      o.cl.splice(at+1,0,{cat:'rhy',chk:false,txt:N,mins:'',tempo:'',set:'',pri:false,sub:[],grp:'깊게',red:false});
+      localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
+    }
+  }catch(e){}
+}
+
+// ── 금요일 ↔ 일요일 장르 교환 ('하이햇 꾸미기 · 6연음' / '브로큰 비트 · 오프비트'는 각자 제자리에 유지) — 저장된 데이터에 1회 ──
+function migrateSwapFriSunV11(){
+  const MK='drum_mig_swap_fri_sun_genre_v11';
+  try{
+    if(localStorage.getItem(MK)) return;
+    localStorage.setItem(MK,'1');
+    localStorage.setItem('drum_mig_swap_rhy_mon_thu_v1','1');
+    localStorage.setItem('drum_mig_swap_rhy_fri_sun_v1','1');
+    const isRhy=x=>x&&x.cat==='rhy';
+    const prot=x=>isRhy(x)&&typeof x.txt==='string'&&(x.txt.indexOf('하이햇 꾸미기')===0||x.txt.indexOf('브로큰 비트')===0);
+    const get=d=>{ const o=loadDayCL(d); return (o&&Array.isArray(o.cl))?o:null; };
+    const fri=get(4), sun=get(6);
+    if(!fri||!sun) return;
+    const rhyOf=o=>o.cl.filter(isRhy);
+    const clean=x=>Object.assign(JSON.parse(JSON.stringify(x)),{chk:false,mins:'',tempo:'',set:''});
+    const swap=(own,other)=>{
+      const keep=[]; own.forEach((r,i)=>{ if(prot(r)) keep.push([i,r]); });
+      const res=other.filter(r=>!prot(r)).map(clean);
+      keep.forEach(([i,r])=>res.splice(Math.min(i,res.length),0,r));
+      return res;
+    };
+    const fr=rhyOf(fri), sr=rhyOf(sun);
+    const put=(o,d,rows)=>{
+      const first=o.cl.findIndex(isRhy);
+      const rest=o.cl.filter(x=>!isRhy(x));
+      rest.splice(first>=0?Math.min(first,rest.length):rest.length,0,...rows);
+      o.cl=rest;
+      localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
+    };
+    const nf=swap(fr,sr), ns=swap(sr,fr);
+    put(fri,4,nf); put(sun,6,ns);
+  }catch(e){}
+}
+
+// ── 모든 요일 장르 맨 아래에 '자유연습' 항목 보장 — 저장된 데이터에 1회 ──
+function migrateFreeAllDaysV12(){
+  const MK='drum_mig_free_all_days_v12';
+  try{
+    if(localStorage.getItem(MK)) return;
+    localStorage.setItem(MK,'1');
+    const isRhy=x=>x&&x.cat==='rhy';
+    for(let d=0;d<7;d++){
+      const o=loadDayCL(d);
+      if(!o||!Array.isArray(o.cl)) continue;
+      let last=-1; o.cl.forEach((x,i)=>{ if(isRhy(x)) last=i; });
+      if(last<0||o.cl.some(x=>isRhy(x)&&x.txt==='자유연습')) continue;
+      o.cl.splice(last+1,0,{cat:'rhy',chk:false,txt:'자유연습',mins:'',tempo:'',set:'',pri:false,sub:[],grp:'깊게',red:false});
+      localStorage.setItem(getDayCLKey(d),JSON.stringify(o));
+    }
+  }catch(e){}
+}
 function clearDayCLDom(){
   ['pad','phy','rhy','tec','book','exam','etc','misc2','prob'].forEach(c=>{
     const el=document.getElementById('body-'+c);
@@ -1636,8 +1972,8 @@ const MON_DEFAULT=[
   {cat:"pad",txt:"싱글 스트로크",chk:false,mins:'',tempo:'',set:'',grp:"기본기 매일"},
   {cat:"pad",txt:"더블 스트로크",chk:false,mins:'',tempo:'',set:'',grp:"기본기 매일"},
   {cat:"pad",txt:"트리플 스트로크",chk:false,mins:'',tempo:'',set:'',grp:"기본기 깊게"},
-  {cat:"pad",txt:"루디먼트",chk:false,mins:'',tempo:'',set:'',grp:"기본기 깊게"},
   {cat:"pad",txt:"4연음 스틱킹 · 악센트",chk:false,mins:'',tempo:'',set:'',grp:"기본기 깊게"},
+  {cat:"pad",txt:"루디먼트",chk:false,mins:'',tempo:'',set:'',grp:"기본기 깊게"},
   {cat:"phy",txt:"모울러 테크닉",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"phy",txt:"RLK 다운업",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"phy",txt:"FLR",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
@@ -1646,17 +1982,17 @@ const MON_DEFAULT=[
   {cat:"rhy",txt:"리듬 카피 사용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"하이햇 꾸미기 · 6연음 리듬(쉼표 넣기)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"MR 연습 - Jazz · Fusion Jazz",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"rhy",txt:"타임 키핑 연습(1마디~4마디 키고 끄기, n박으로 생각하기, 느린템포틀고 연주)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
+  {cat:"rhy",txt:"그루브 연습 (메트로놈 키고 끄기, n박으로 생각하기, 느린템포틀고 빠르게 연주, 같은 리듬 유지) + 톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"솔로 빌드업 연습 (빌드업, 선그리고 다이나믹 표현, 리듬부터 솔로)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"노래 연구후 연주하기 (멜로디 표현, 송폼 분석 다이나믹 분석 및 섹션 포인트 적기)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"드럼으로 멜로디 연주 · 꾸미기",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"rhy",txt:"톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',red:true},
+  {cat:"rhy",txt:"자유연습",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"카피 연습",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"tec",txt:"제한하기 - 1 e & a 섹션 or 필 고정",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"tec",txt:"리듬 모티브 반복",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"4연음 스틱킹",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"4연음 콤비네이션",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"4연음 5그루핑",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"tec",txt:"리듬 모티브 반복",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"exam",txt:"입시곡",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"exam",txt:"아메리칸 솔로 초견",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"exam",txt:"모던 리딩 텍스트 초견",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
@@ -1682,10 +2018,11 @@ const TUE_DEFAULT=[
   {cat:"rhy",txt:"리듬 카피 사용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"브로큰 비트 · 오프비트(포인트)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"MR 연습 - Hip Hop · Jazz Hip Hop · R&B · Neo Soul",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"rhy",txt:"타임 키핑 연습(1마디~4마디 키고 끄기, n박으로 생각하기, 느린템포틀고 연주)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
+  {cat:"rhy",txt:"레이백 · 고스트 · 포켓 연습 (녹음 후 레퍼런스와 비교)",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"rhy",txt:"그루브 연습 (메트로놈 키고 끄기, n박으로 생각하기, 느린템포틀고 빠르게 연주, 같은 리듬 유지) + 톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"노래 연구후 연주하기 (멜로디 표현, 송폼 분석 다이나믹 분석 및 섹션 포인트 적기)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"드럼으로 멜로디 연주 · 꾸미기",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"rhy",txt:"50~70으로 리듬+톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',red:true},
+  {cat:"rhy",txt:"자유연습",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"카피 연습",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"tec",txt:"제한하기 - 이동 위치 제한하기 (하이햇 금지, 탐 금지) · 1 & 에 들어가기",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"콜 앤 리스폰",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
@@ -1706,25 +2043,26 @@ const WED_DEFAULT=[
   {cat:"pad",txt:"싱글 스트로크",chk:false,mins:'',tempo:'',set:'',grp:"기본기 매일"},
   {cat:"pad",txt:"더블 스트로크",chk:false,mins:'',tempo:'',set:'',grp:"기본기 매일"},
   {cat:"pad",txt:"트리플 스트로크",chk:false,mins:'',tempo:'',set:'',grp:"기본기 깊게"},
-  {cat:"pad",txt:"루디먼트",chk:false,mins:'',tempo:'',set:'',grp:"기본기 깊게"},
   {cat:"pad",txt:"4연음 스틱킹 · 악센트",chk:false,mins:'',tempo:'',set:'',grp:"기본기 깊게"},
+  {cat:"pad",txt:"루디먼트",chk:false,mins:'',tempo:'',set:'',grp:"기본기 깊게"},
   {cat:"phy",txt:"모울러 테크닉",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"phy",txt:"RLK 다운업",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"phy",txt:"FLR",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"phy",txt:"FRRL",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"phy",txt:"손발손발",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"rhy",txt:"리듬 카피 사용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"MR 연습 - Funk · Gospel",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"rhy",txt:"하이햇 꾸미기 · 6연음 리듬(쉼표 넣기)",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"rhy",txt:"메트로놈 변형 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
+  {cat:"rhy",txt:"MR 연습 - Funk · Gospel",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"rhy",txt:"모든 템포 필인",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"rhy",txt:"그루브 연습 (메트로놈 키고 끄기, n박으로 생각하기, 느린템포틀고 빠르게 연주, 같은 리듬 유지) + 톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"노래 연구후 연주하기 (멜로디 표현, 송폼 분석 다이나믹 분석 및 섹션 포인트 적기)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',red:true},
+  {cat:"rhy",txt:"자유연습",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"카피 연습",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"tec",txt:"제한하기 - 1 e & a 섹션 or 필 고정",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"tec",txt:"리듬 모티브 반복",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"4연음 스틱킹",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"4연음 콤비네이션",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"6연음 쉼표",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"tec",txt:"리듬 모티브 반복",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"exam",txt:"입시곡",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"exam",txt:"아메리칸 솔로 초견",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"exam",txt:"모던 리딩 텍스트 초견",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
@@ -1748,14 +2086,16 @@ const THU_DEFAULT=[
   {cat:"phy",txt:"발발손손",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"phy",txt:"손발손발",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"rhy",txt:"리듬 카피 사용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"하이햇 꾸미기 · 6연음 리듬(쉼표 넣기)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"MR 연습 - Ballad · POP",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"rhy",txt:"타임 키핑 연습(1마디~4마디 키고 끄기, n박으로 생각하기, 느린템포틀고 연주)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
+  {cat:"rhy",txt:"브로큰 비트 · 오프비트(포인트)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
+  {cat:"rhy",txt:"MR 연습 - Hip Hop · Jazz Hip Hop · R&B · Neo Soul",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"rhy",txt:"레이백 · 고스트 · 포켓 연습 (녹음 후 레퍼런스와 비교)",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"rhy",txt:"그루브 연습 (메트로놈 키고 끄기, n박으로 생각하기, 느린템포틀고 빠르게 연주, 같은 리듬 유지) + 톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"노래 연구후 연주하기 (멜로디 표현, 송폼 분석 다이나믹 분석 및 섹션 포인트 적기)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',red:true},
+  {cat:"rhy",txt:"드럼으로 멜로디 연주 · 꾸미기",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"rhy",txt:"자유연습",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"카피 연습",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"tec",txt:"콜 앤 리스폰",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"제한하기 - 이동 위치 제한하기 (하이햇 금지, 탐 금지) · 1 & 에 들어가기",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"tec",txt:"콜 앤 리스폰",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"6연음 스틱킹",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"6연음 콤비네이션",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"루디먼트 응용",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
@@ -1773,20 +2113,21 @@ const FRI_DEFAULT=[
   {cat:"pad",txt:"싱글 스트로크",chk:false,mins:'',tempo:'',set:'',grp:"기본기 매일"},
   {cat:"pad",txt:"더블 스트로크",chk:false,mins:'',tempo:'',set:'',grp:"기본기 매일"},
   {cat:"pad",txt:"트리플 스트로크",chk:false,mins:'',tempo:'',set:'',grp:"기본기 깊게"},
-  {cat:"pad",txt:"루디먼트",chk:false,mins:'',tempo:'',set:'',grp:"기본기 깊게"},
   {cat:"pad",txt:"4연음 스틱킹 · 악센트",chk:false,mins:'',tempo:'',set:'',grp:"기본기 깊게"},
+  {cat:"pad",txt:"루디먼트",chk:false,mins:'',tempo:'',set:'',grp:"기본기 깊게"},
   {cat:"phy",txt:"모울러 테크닉",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"phy",txt:"RLK 다운업",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"phy",txt:"FLR",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"phy",txt:"FRRL",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"phy",txt:"손발손발",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"rhy",txt:"리듬 카피 사용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"MR 연습 - Shuffle · Blues · Jungle",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"rhy",txt:"하이햇 꾸미기 · 6연음 리듬(쉼표 넣기)",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"rhy",txt:"메트로놈 변형 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
+  {cat:"rhy",txt:"MR 연습 - Jazz · Fusion Jazz",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"rhy",txt:"그루브 연습 (메트로놈 키고 끄기, n박으로 생각하기, 느린템포틀고 빠르게 연주, 같은 리듬 유지) + 톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"솔로 빌드업 연습 (빌드업, 선그리고 다이나믹 표현, 리듬부터 솔로)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"노래 연구후 연주하기 (멜로디 표현, 송폼 분석 다이나믹 분석 및 섹션 포인트 적기)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"50~70으로 리듬+톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',red:true},
+  {cat:"rhy",txt:"드럼으로 멜로디 연주 · 꾸미기",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"rhy",txt:"자유연습",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"카피 연습",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"tec",txt:"제한하기 - 1 e & a 섹션 or 필 고정",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"리듬 모티브 반복",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
@@ -1817,15 +2158,14 @@ const SUN_DEFAULT=[
   {cat:"phy",txt:"손발손발",chk:false,mins:'',tempo:'',set:'',grp:"피지컬 매일"},
   {cat:"rhy",txt:"리듬 카피 사용",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"브로큰 비트 · 오프비트(포인트)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"MR 연습 - Bossa Nova · Samba · Latin",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"rhy",txt:"메트로놈 변형 연습(1마디~4마디 키고 끄기, n박으로 생각하기) + (필)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"솔로 빌드업 연습 (빌드업, 선그리고 다이나믹 표현, 리듬부터 솔로)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
+  {cat:"rhy",txt:"MR 연습 - Funk · Gospel",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"rhy",txt:"모든 템포 필인",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"rhy",txt:"그루브 연습 (메트로놈 키고 끄기, n박으로 생각하기, 느린템포틀고 빠르게 연주, 같은 리듬 유지) + 톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
   {cat:"rhy",txt:"노래 연구후 연주하기 (멜로디 표현, 송폼 분석 다이나믹 분석 및 섹션 포인트 적기)",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"rhy",txt:"드럼으로 멜로디 연주 · 꾸미기",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
-  {cat:"rhy",txt:"톤 연구 (다이나믹 세분화 · 림샷 비율 · 하이햇 악센트)",chk:false,mins:'',tempo:'',set:'',red:true},
+  {cat:"rhy",txt:"자유연습",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"카피 연습",chk:false,mins:'',tempo:'',set:'',grp:"매일"},
-  {cat:"tec",txt:"콜 앤 리스폰",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"제한하기 - 이동 위치 제한하기 (하이햇 금지, 탐 금지) · 1 & 에 들어가기",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
+  {cat:"tec",txt:"콜 앤 리스폰",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"6연음 스틱킹",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"6연음 콤비네이션",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
   {cat:"tec",txt:"6연음 5그루핑",chk:false,mins:'',tempo:'',set:'',grp:"깊게"},
@@ -1840,7 +2180,7 @@ const SUN_DEFAULT=[
   {cat:"misc2",txt:"리니어 리듬",chk:false,mins:'',tempo:'',set:''},
 ];
 const DAY_DEFAULTS=[MON_DEFAULT,TUE_DEFAULT,WED_DEFAULT,THU_DEFAULT,FRI_DEFAULT,null,SUN_DEFAULT];
-const DEFAULT_VERSION='v20.57'; // 기본값 바뀌면 이 숫자 올리기
+const DEFAULT_VERSION='v20.59'; // 기본값 바뀌면 이 숫자 올리기
 const DEFAULT_VER_KEY='drum_default_ver';
 
 function loadDefaultCL(list){
@@ -2139,11 +2479,11 @@ function renderHist(){
 function openM(id){
   const r=dbGet().find(x=>x.id===id);if(!r)return;
   if(r.cl) r.cl.forEach(migratePhyCat);
-  const CI={pad:'🥁',phy:'💪',rhy:'🎵',tec:'⚡',book:'📚',exam:'🏆',etc:'🎼',misc2:'🥁',prob:'🔧'};
-  const CN={pad:'기본기',phy:'피지컬',rhy:'장르',tec:'테크닉',book:'교재',exam:'입시',etc:'음악성',misc2:'기타 연습',prob:'문제점/고쳐야할점'};
+  const CI={pad:'🥁',phy:'💪',rhy:'🎵',tec:'⚡',book:'📚',exam:'🏆',etc:'🎼',free:'🎯',misc2:'🥁',prob:'🔧'};
+  const CN={pad:'기본기',phy:'피지컬',rhy:'장르',tec:'테크닉',book:'교재',exam:'입시',etc:'음악성',free:'자유 연습',misc2:'기타 연습',prob:'문제점/고쳐야할점'};
   let clh='';
   if(r.cl&&r.cl.length){
-    ['pad','phy','rhy','tec','book','exam','etc','misc2','prob'].forEach(c=>{
+    ['pad','phy','rhy','tec','book','exam','etc','free','misc2','prob'].forEach(c=>{
       const items=r.cl.filter(x=>x.cat===c);if(!items.length)return;
       clh+=`<div style="font-size:.68rem;color:var(--text3);letter-spacing:1px;text-transform:uppercase;font-family:'Space Mono',monospace;margin:10px 0 3px">${CI[c]} ${CN[c]}</div>`;
       items.forEach(x=>{
@@ -2154,7 +2494,7 @@ function openM(id){
   }
   let cth='';
   if(r.catTimes){
-    ['pad','phy','rhy','tec','book','exam','etc','misc2','prob'].forEach(c=>{
+    ['pad','phy','rhy','tec','book','exam','etc','free','misc2','prob'].forEach(c=>{
       const v=r.catTimes['cattime-'+c];
       if(v) cth+=`<div class="mci">${CI[c]} <span style="flex:1">${CN[c]}</span><span style="color:var(--text2)">${v}분</span></div>`;
     });
@@ -2326,12 +2666,12 @@ function cdInit(){
 
 // ── 드러머 데이터베이스 (요일 무관 공유) ─────────────────
 const TAG_GENRE=['재즈','모던 재즈','퓨전 재즈','알앤비','네오 소울','힙합','재즈 힙합','펑크','록','펑크록','뉴웨이브','가스펠','발라드','팝','소울','블루스','라틴','아프로쿠반 · 아프로캐리비안'];
-const TAG_GROOVE=['스윙','셔플','바운스','정글','8비트','16비트','6연음','8연음','트리플렛','당김음','폴리리듬','변박 · 비정형 리듬','리니어','하프타임','더블타임','레이백','푸시','풀','스트레이트','다이나믹 필'];
+const TAG_GROOVE=['스윙','셔플','바운스','정글','8비트','16비트','6연음','8연음','트리플렛','당김음','온비트','오프비트','폴리리듬','변박 · 비정형 리듬','리니어','하프타임','더블타임','레이백','푸시','풀','스트레이트','다이나믹 필'];
 const TAG_PURPOSE=['그루브','포켓','뉘앙스','다이나믹','고스트 노트','킥','스네어','하이햇','심벌','필인','프레이즈','악센트','인터랙션','컴핑','타임','톤','찹스','테크닉','루디먼트','디스플레이스먼트','아이디어','배리에이션','오케스트레이션'];
 const DRUMMER_DB_KEY='drum_drummer_db_v1';
 const DRUMMER_DB_DEFAULT=[
   {name:'Larnell Lewis',tags:['재즈','모던 재즈','퓨전 재즈','알앤비','가스펠','펑크','아프로쿠반 · 아프로캐리비안',
-     '그루브','당김음','폴리리듬','리니어','6연음','변박 · 비정형 리듬','포켓','푸시','풀','다이나믹 필',
+     '그루브','당김음','오프비트','폴리리듬','리니어','6연음','변박 · 비정형 리듬','포켓','푸시','풀','다이나믹 필',
      '뉘앙스','다이나믹','하이햇','킥','스네어','고스트 노트','오케스트레이션','필인','악센트','인터랙션','아이디어',
      '루디먼트','찹스','테크닉','톤','프레이즈','디스플레이스먼트'],
    collab:{
@@ -2339,7 +2679,7 @@ const DRUMMER_DB_DEFAULT=[
      artists:['Pat Metheny (기타)','Gregory Porter (보컬)','Kurt Elling (보컬)','Gary Burton (비브라폰)','John Scofield (기타)','Benny Golson (색소폰)','Lisa Fischer (보컬)','Lalah Hathaway (보컬)','Etienne Charles (트럼펫)','Quincy Jones (프로듀서·작곡가)','Jacob Collier (보컬·멀티악기)','Laila Biali (보컬·피아노)','Molly Johnson (보컬)','Fred Hammond (보컬·베이스)','Michael Brecker (색소폰)','Dave Holland (베이스)','Dave Liebman (색소폰)','Steve Gadd (드럼)','Tim Ries (색소폰, The Rolling Stones)','Glenn Lewis (보컬)','Jully Black (보컬)','Matt Dusk (보컬)','Kellylee Evans (보컬)','Joy Lapps (스틸팬)','Mohini Dey (베이스)']
    }},
   {name:'Benny Greb',tags:['재즈','퓨전 재즈','펑크','록','뉴웨이브','펑크록',
-     '그루브','포켓','다이나믹 필','리니어','당김음','디스플레이스먼트','스트레이트','16비트',
+     '그루브','포켓','다이나믹 필','리니어','당김음','오프비트','디스플레이스먼트','스트레이트','16비트',
      '고스트 노트','다이나믹','뉘앙스','테크닉','찹스','톤','오케스트레이션','인터랙션','프레이즈','하이햇','킥','스네어','아이디어','필인','악센트'],
    collab:{
      bands:['Moving Parts (본인 리더 밴드) — 퓨전 · 펑크','Benny Greb Brass Band (본인 브라스 밴드) — 재즈 · 펑크','The Ron Spielman Trio — 록 · 블루스','Jerobeam — 펑크','NDR Bigband (Frank Zappa Project) — 퓨전 빅밴드','Strom & Wasser — 어쿠스틱 펑크'],
@@ -2400,6 +2740,16 @@ function loadDrummerDB(){
     });
     saveDrummerDB();
     try{localStorage.setItem(TAGMERGE_KEY,'1');}catch(e){}
+  }
+  // 오프비트 태그: 박 사이에 악센트·리듬 포인트를 주는 드러머(디스플레이스먼트 보유, 당김음·푸시·레이백은 기준에서 제외) = Larnell Lewis, Benny Greb — 저장된 데이터에 1회 추가
+  const OFFBEAT_KEY='drum_drummer_offbeat_v1';
+  if(!localStorage.getItem(OFFBEAT_KEY)){
+    drummerDB.forEach(d=>{
+      if(!d||!Array.isArray(d.tags)) return;
+      if((d.name==='Larnell Lewis'||d.name==='Benny Greb') && !d.tags.includes('오프비트')) d.tags.push('오프비트');
+    });
+    saveDrummerDB();
+    try{localStorage.setItem(OFFBEAT_KEY,'1');}catch(e){}
   }
 }
 function saveDrummerDB(){
@@ -2666,6 +3016,18 @@ window.addEventListener('load',()=>{
     const n=new Date();
     s('dateInput',`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`);
   }
+  migrateGenreCopyV1();
+  migrateSunFreeV2();
+  migrateSunBrokenV3();
+  migrateFreeToGenreV4();
+  migrateLaybackFreeV5();
+  migrateSortOrderV6();
+  migrateGrooveV7();
+  migrateGrooveToneV8();
+  migrateMetroToGrooveV9();
+  migrateFillsV10();
+  migrateSwapFriSunV11();
+  migrateFreeAllDaysV12();
   autoWeeklyReset();
   initDayButtons();
   renderHist();
